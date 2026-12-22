@@ -196,7 +196,7 @@
       </div>
 
       <!-- Non-participants Section -->
-      <div class="space-y-2.5 pt-1">
+      <div id="nonParticipantSection" class="space-y-2.5 pt-1">
         <div class="flex items-center justify-between px-1">
           <div class="flex items-center gap-2">
             <i data-lucide="user-x" class="h-4 w-4 text-slate-400"></i>
@@ -610,7 +610,7 @@
 
     const STORAGE_KEY = 'dookkisvin_revival_v3';
     const GOAL_AMOUNT = 500000;
-    const PASSWORD_REQUIRED_IDS = new Set(['glowoong', 'ilnyeopuppy', 'galtip']);
+    const PASSWORD_REQUIRED_IDS = new Set(['glowoong', 'ilnyeopuppy', 'galtip', 'yunpo']);
 
     const isSupabaseConfigured =
       typeof SUPABASE_URL === 'string' &&
@@ -780,7 +780,7 @@
       { id: 'glowoong', name: '글로웅', role: 'participant', color: 'bg-amasvin-100 text-amasvin-700' },
       { id: 'ilnyeopuppy', name: '일녀강아지', role: 'participant', color: 'bg-amber-100 text-amber-800' },
       { id: 'galtip', name: '갤팁', role: 'participant', color: 'bg-taro-100 text-taro-600' },
-      { id: 'yunpo', name: '윤포공주님', role: 'non-participant', color: 'bg-slate-200 text-slate-600' }
+      { id: 'yunpo', name: '윤포공주님', role: 'participant', color: 'bg-rose-100 text-rose-700' }
     ];
 
     const INITIAL_RECORDS = [
@@ -1359,6 +1359,8 @@
           ? '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-200/80 text-xs font-extrabold text-slate-700">2위</span>'
           : p.rank === 3
           ? '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-xs font-extrabold text-orange-800">3위</span>'
+          : p.rank
+          ? `<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-xs font-bold text-slate-600">${p.rank}위</span>`
           : '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-xs font-bold text-slate-400">-</span>';
 
         const pBranches = Object.keys(p.stats.branchTotals);
@@ -1446,6 +1448,8 @@
       }
 
       // Non-participant list HTML
+      const npSectionEl = document.getElementById('nonParticipantSection');
+      if (npSectionEl) npSectionEl.classList.toggle('hidden', nonParticipants.length === 0);
       const npListEl = document.getElementById('nonParticipantList');
       npListEl.innerHTML = nonParticipants.map(p => {
         const hasRecords = p.stats.totalCount > 0;
