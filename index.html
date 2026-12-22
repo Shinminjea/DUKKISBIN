@@ -121,6 +121,21 @@
           </div>
         </div>
 
+        <!-- Goal Progress Bar (500,000 KRW) -->
+        <div class="relative mt-4 rounded-2xl bg-white/15 px-3.5 py-3 backdrop-blur-sm">
+          <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
+            <span class="text-sky-100">목표 누적금액 500,000원</span>
+            <span id="kpiGoalPercent" class="rounded-full bg-white/25 px-2 py-0.5 text-xs font-extrabold text-white">0.0%</span>
+          </div>
+          <div class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-black/20">
+            <div id="kpiGoalBar" class="h-full rounded-full bg-gradient-to-r from-yellow-200 via-yellow-300 to-emerald-300 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div class="mt-1.5 flex items-center justify-between text-[11px] font-medium text-sky-100">
+            <span id="kpiGoalCurrent">현재 0원</span>
+            <span id="kpiGoalRemain">남은 금액 500,000원</span>
+          </div>
+        </div>
+
         <div class="relative mt-4 grid grid-cols-3 gap-2.5 border-t border-white/20 pt-4">
           <div class="rounded-2xl bg-white/15 px-3 py-2.5 backdrop-blur-sm">
             <p class="text-[11px] text-sky-100">총 주문 수</p>
@@ -426,6 +441,7 @@
     // ▲▲▲ 설정 완료 시 모든 방문자가 실시간으로 같은 순위·기록을 공유합니다 ▲▲▲
 
     const STORAGE_KEY = 'dookkisvin_revival_v3';
+    const GOAL_AMOUNT = 500000;
     const PASSWORD_REQUIRED_IDS = new Set(['glowoong', 'ilnyeopuppy', 'galtip']);
 
     const isSupabaseConfigured =
@@ -819,6 +835,16 @@
       }
 
       document.getElementById('kpiTotalAmount').textContent = formatWon(grandTotal);
+      const rawPct = GOAL_AMOUNT > 0 ? (grandTotal / GOAL_AMOUNT) * 100 : 0;
+      const pctText = rawPct >= 100 ? `${rawPct.toFixed(1)}%` : `${rawPct.toFixed(1)}%`;
+      const barWidth = Math.min(100, Math.max(0, rawPct));
+      const remainAmount = Math.max(0, GOAL_AMOUNT - grandTotal);
+      document.getElementById('kpiGoalPercent').textContent = pctText;
+      document.getElementById('kpiGoalBar').style.width = `${barWidth}%`;
+      document.getElementById('kpiGoalCurrent').textContent = `현재 ${formatWon(grandTotal)}`;
+      document.getElementById('kpiGoalRemain').textContent = remainAmount > 0
+        ? `남은 금액 ${formatWon(remainAmount)}`
+        : '목표 50만원 달성 완료! 🎉';
       document.getElementById('kpiTotalCount').textContent = `${grandCount}건`;
       document.getElementById('kpiParticipantCount').textContent = `${ranked.length}명`;
       document.getElementById('kpiNonParticipantCount').textContent = `${nonParticipants.length}명`;
