@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>두끼스빈 되살리기 운동 · amaSvin</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            milk: '#F3FAFE',
+            skyice: '#E6F4FC',
+            espresso: '#1E293B',
+            boba: '#4A2E1B',
+            amasvin: {
+              50: '#EEF8FE',
+              100: '#D8F0FD',
+              200: '#B2E1FB',
+              400: '#4CC0F5',
+              500: '#1CA3EC',
+              600: '#0E8ED4',
+              700: '#0A71AA',
+              800: '#095885',
+            },
+            taro: {
+              50: '#F6F2FB',
+              100: '#E8DEF6',
+              600: '#6F4E9C',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+      background: linear-gradient(180deg, #E8F6FE 0%, #F4FAFE 260px, #F6FBFF 100%);
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .accordion-content {
+      transition: all 0.2s ease;
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-espresso antialiased">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-amasvin-100 bg-white/88 backdrop-blur-md">
+    <div class="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left transition hover:opacity-90">
+        <img src="data:image/jpeg;base64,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"
+             alt="아마스빈 로고"
+             class="h-10 w-10 shrink-0 rounded-2xl object-cover shadow-sm ring-2 ring-amasvin-100" />
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="truncate text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
+              두끼스빈 되살리기 운동
+            </h1>
+          </div>
+          <p class="truncate text-[11px] font-semibold text-amasvin-600">amaSvin Bubble Tea · 기여 순위 현황</p>
+        </div>
+      </button>
+
+      <div class="flex shrink-0 items-center gap-2">
+        <button id="openAddModalBtn" type="button"
+          class="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-amasvin-500 px-3.5 text-xs font-bold text-white shadow-sm shadow-amasvin-500/25 transition hover:bg-amasvin-600 active:scale-[0.98] sm:text-sm">
+          <i data-lucide="lock" class="h-3.5 w-3.5"></i>
+          <span>기록 추가</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="mx-auto max-w-3xl px-4 pb-16 pt-5 sm:px-6">
+    <!-- View 1: Main Ranking List -->
+    <section id="rankingView" class="fade-in space-y-5">
+      <!-- Hero Summary Card -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#27B1F5] via-amasvin-500 to-amasvin-700 p-5 text-white shadow-lg shadow-amasvin-500/20 sm:p-6">
+        <div class="pointer-events-none absolute -right-8 -top-8 h-36 w-36 rounded-full bg-white/15 blur-2xl"></div>
+        <div class="pointer-events-none absolute -bottom-10 left-10 h-28 w-28 rounded-full bg-sky-200/20 blur-xl"></div>
+
+        <div class="relative flex items-start justify-between gap-4">
+          <div class="min-w-0">
+            <div id="syncStatusBadge" class="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
+              <span id="syncStatusDot" class="h-1.5 w-1.5 rounded-full bg-amber-300"></span>
+              <span id="syncStatusText">Supabase 연결 대기 · 미리보기</span>
+            </div>
+            <p class="mt-2.5 text-xs font-medium text-sky-100">누적 총 기여금액</p>
+            <p id="kpiTotalAmount" class="mt-0.5 text-3xl font-extrabold tracking-tight sm:text-4xl">8,600원</p>
+          </div>
+
+          <div class="flex shrink-0 flex-col items-end gap-2">
+            <img src="data:image/jpeg;base64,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"
+                 alt="아마스빈 버블티 마스코트"
+                 class="h-14 w-14 rounded-2xl border-2 border-white/60 object-cover shadow-md sm:h-16 sm:w-16" />
+            <div class="rounded-xl bg-black/15 px-3 py-1.5 text-right backdrop-blur-sm">
+              <p class="text-[10px] font-medium text-sky-100">최다 이용 지점</p>
+              <p id="kpiTopBranch" class="text-xs font-extrabold text-white">강남대점</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative mt-4 grid grid-cols-3 gap-2.5 border-t border-white/20 pt-4">
+          <div class="rounded-2xl bg-white/15 px-3 py-2.5 backdrop-blur-sm">
+            <p class="text-[11px] text-sky-100">총 주문 수</p>
+            <p id="kpiTotalCount" class="mt-0.5 text-base font-extrabold sm:text-lg">2건</p>
+          </div>
+          <div class="rounded-2xl bg-white/15 px-3 py-2.5 backdrop-blur-sm">
+            <p class="text-[11px] text-sky-100">참여자</p>
+            <p id="kpiParticipantCount" class="mt-0.5 text-base font-extrabold sm:text-lg">3명</p>
+          </div>
+          <div class="rounded-2xl bg-white/15 px-3 py-2.5 backdrop-blur-sm">
+            <p class="text-[11px] text-sky-100">비참여자</p>
+            <p id="kpiNonParticipantCount" class="mt-0.5 text-base font-extrabold sm:text-lg">1명</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guide Tip -->
+      <div class="flex items-center gap-2.5 rounded-2xl border border-amasvin-100 bg-white px-4 py-3 text-xs text-slate-600 shadow-sm">
+        <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-amasvin-50 text-amasvin-600">
+          <i data-lucide="mouse-pointer-click" class="h-4 w-4"></i>
+        </div>
+        <span>
+          <strong class="font-bold text-slate-900">이름을 누르면</strong> 아마스빈 전체 메뉴별 횟수를 보고,
+          <strong class="font-bold text-slate-900">메뉴를 한 번 더 누르면</strong> 먹은 지점을 확인할 수 있어요.
+        </span>
+      </div>
+
+      <!-- Participants Ranking Section -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-2">
+            <i data-lucide="trophy" class="h-4 w-4 text-amber-500"></i>
+            <h2 class="text-sm font-extrabold text-slate-900 sm:text-base">참여자 순위</h2>
+            <span id="participantBadge" class="rounded-full bg-amasvin-100 px-2 py-0.5 text-[11px] font-bold text-amasvin-700">3명</span>
+          </div>
+          <span class="text-[11px] font-medium text-slate-400">기여금액 높은 순</span>
+        </div>
+
+        <ul id="participantList" class="divide-y divide-amasvin-50 overflow-hidden rounded-3xl border border-amasvin-100 bg-white shadow-sm">
+          <!-- Rendered by JS -->
+        </ul>
+      </div>
+
+      <!-- Branch Ranking Section -->
+      <div class="space-y-2.5 pt-1">
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-2">
+            <i data-lucide="store" class="h-4 w-4 text-amasvin-600"></i>
+            <h2 class="text-sm font-extrabold text-slate-900 sm:text-base">가장 많이 이용한 지점 순위</h2>
+            <span id="branchCountBadge" class="rounded-full bg-skyice px-2 py-0.5 text-[11px] font-bold text-amasvin-700">1곳</span>
+          </div>
+          <span class="text-[11px] font-medium text-slate-400">이용 횟수 높은 순</span>
+        </div>
+
+        <ul id="branchRankingList" class="divide-y divide-amasvin-50 overflow-hidden rounded-3xl border border-amasvin-100 bg-white shadow-sm">
+          <!-- Rendered by JS -->
+        </ul>
+      </div>
+
+      <!-- Non-participants Section -->
+      <div class="space-y-2.5 pt-1">
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-2">
+            <i data-lucide="user-x" class="h-4 w-4 text-slate-400"></i>
+            <h2 class="text-sm font-extrabold text-slate-700 sm:text-base">비참여자</h2>
+            <span id="nonParticipantBadge" class="rounded-full bg-slate-200/80 px-2 py-0.5 text-[11px] font-bold text-slate-600">1명</span>
+          </div>
+          <span class="text-[11px] font-medium text-slate-400">아직 미참여</span>
+        </div>
+
+        <ul id="nonParticipantList" class="divide-y divide-slate-100 overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 shadow-sm">
+          <!-- Rendered by JS -->
+        </ul>
+      </div>
+
+      <!-- Footer Notice -->
+      <p class="px-1 pt-2 text-center text-[11px] leading-relaxed text-slate-400">
+        메뉴 및 가격은 아마스빈 패스오더 기준 참고가입니다. (지점 및 시기에 따라 상이할 수 있음)
+      </p>
+    </section>
+
+    <!-- View 2: Person Menu Detail View -->
+    <section id="detailView" class="hidden fade-in space-y-4">
+      <!-- Back bar -->
+      <div class="flex items-center justify-between">
+        <button id="backToListBtn" type="button"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-amasvin-100 bg-white px-3 py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:bg-amasvin-50 active:scale-[0.98]">
+          <i data-lucide="arrow-left" class="h-4 w-4"></i>
+          <span>목록으로</span>
+        </button>
+        <button id="addForPersonBtn" type="button"
+          class="inline-flex items-center gap-1.5 rounded-xl bg-amasvin-500 px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-amasvin-600 active:scale-[0.98]">
+          <i data-lucide="lock" class="h-3.5 w-3.5"></i>
+          <span>이 사람 기록 추가</span>
+        </button>
+      </div>
+
+      <!-- Person Summary Card -->
+      <div class="rounded-3xl border border-amasvin-100 bg-white p-5 shadow-sm">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <div id="detailAvatar" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amasvin-100 text-lg font-extrabold text-amasvin-700">
+              글
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 id="detailName" class="text-xl font-extrabold tracking-tight text-slate-900">글로웅</h2>
+                <span id="detailRoleBadge" class="rounded-full bg-amasvin-100 px-2.5 py-0.5 text-[11px] font-bold text-amasvin-700">참여자 · 1위</span>
+              </div>
+              <p id="detailBranchesSummary" class="mt-1 text-xs text-slate-500">방문 지점: 강남대점</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="text-[11px] font-medium text-slate-400">총 기여금액</p>
+            <p id="detailTotalAmount" class="text-xl font-extrabold text-amasvin-600 sm:text-2xl">8,600원</p>
+            <p id="detailTotalCount" class="text-[11px] font-semibold text-slate-500">총 2건 주문</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="space-y-3 rounded-3xl border border-amasvin-100 bg-white p-4 shadow-sm">
+        <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+            <input id="menuSearchInput" type="text" placeholder="아마스빈 메뉴 검색 (예: 하동녹차, 타로, 흑당...)"
+              class="h-10 w-full rounded-xl border border-amasvin-100 bg-milk pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amasvin-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amasvin-500/20" />
+          </div>
+          <div class="flex shrink-0 rounded-xl bg-skyice p-1">
+            <button id="filterAllBtn" type="button"
+              class="flex-1 rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-slate-900 shadow-sm transition sm:flex-none">
+              전체 메뉴 (<span id="allMenuCountLabel">0</span>)
+            </button>
+            <button id="filterEatenBtn" type="button"
+              class="flex-1 rounded-lg px-3 py-1.5 text-xs font-bold text-slate-500 transition hover:text-slate-900 sm:flex-none">
+              먹은 메뉴만 (<span id="eatenMenuCountLabel">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Chips -->
+        <div id="categoryChips" class="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Menu Count Hint -->
+      <div class="flex items-center justify-between px-1 text-xs text-slate-500">
+        <span id="filteredMenuInfo">총 0개 메뉴</span>
+        <span class="text-[11px] text-slate-400">메뉴 클릭 시 지점별 기록 확인</span>
+      </div>
+
+      <!-- Menu Accordion List -->
+      <div id="menuListContainer" class="space-y-2.5">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Record Modal (with Password Verification) -->
+  <div id="addModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-900/45 p-0 backdrop-blur-[2px] sm:items-center sm:p-4">
+    <div class="fade-in w-full max-w-md overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl">
+      <div class="flex items-center justify-between border-b border-amasvin-100 bg-amasvin-50/70 px-5 py-4">
+        <div class="flex items-center gap-2.5">
+          <img src="data:image/jpeg;base64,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"
+               alt="아마스빈"
+               class="h-8 w-8 rounded-xl object-cover shadow-sm" />
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">섭취 기록 추가</h3>
+            <p class="text-[11px] font-medium text-amasvin-700">참여자별 비밀번호 인증 후 저장됩니다.</p>
+          </div>
+        </div>
+        <button id="closeAddModalBtn" type="button" class="flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition hover:bg-white hover:text-slate-700">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <form id="addRecordForm" class="space-y-4 p-5">
+        <div>
+          <label for="formPerson" class="mb-1.5 block text-xs font-bold text-slate-700">누가 먹었나요?</label>
+          <select id="formPerson" required
+            class="h-10 w-full rounded-xl border border-amasvin-100 bg-milk px-3 text-sm font-medium text-slate-900 focus:border-amasvin-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amasvin-500/20">
+          </select>
+        </div>
+
+        <!-- Password Field -->
+        <div id="passwordFieldGroup">
+          <div class="mb-1.5 flex items-center justify-between">
+            <label for="formPassword" class="text-xs font-bold text-slate-700">
+              <span id="passwordLabelPerson">글로웅</span> 비밀번호
+            </label>
+            <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-amasvin-600">
+              <i data-lucide="shield-check" class="h-3 w-3"></i>
+              본인 인증 필수
+            </span>
+          </div>
+          <div class="relative">
+            <i data-lucide="key-round" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+            <input id="formPassword" type="password" autocomplete="off" placeholder="비밀번호를 입력하세요"
+              class="h-10 w-full rounded-xl border border-amasvin-100 bg-milk pl-9 pr-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amasvin-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amasvin-500/20" />
+            <button id="togglePasswordBtn" type="button" title="비밀번호 보기/숨기기"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 transition hover:bg-amasvin-50 hover:text-amasvin-600">
+              <i id="togglePasswordIcon" data-lucide="eye" class="h-4 w-4"></i>
+            </button>
+          </div>
+          <p id="passwordErrorMsg" class="mt-1.5 hidden text-xs font-semibold text-rose-600">
+            비밀번호가 일치하지 않습니다. 다시 확인해주세요.
+          </p>
+        </div>
+
+        <div id="noPasswordNotice" class="hidden rounded-xl bg-slate-100 px-3 py-2 text-[11px] font-medium text-slate-500">
+          비참여자 항목은 별도 비밀번호 없이 기록할 수 있습니다.
+        </div>
+
+        <div>
+          <label for="formMenu" class="mb-1.5 block text-xs font-bold text-slate-700">아마스빈 메뉴</label>
+          <select id="formMenu" required
+            class="h-10 w-full rounded-xl border border-amasvin-100 bg-milk px-3 text-sm font-medium text-slate-900 focus:border-amasvin-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amasvin-500/20">
+          </select>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-2">
+            <label for="formBranch" class="mb-1.5 block text-xs font-bold text-slate-700">지점명</label>
+            <input id="formBranch" type="text" required placeholder="예: 강남대점"
+              class="h-10 w-full rounded-xl border border-amasvin-100 bg-milk px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amasvin-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amasvin-500/20" />
+          </div>
+          <div>
+            <label for="formQty" class="mb-1.5 block text-xs font-bold text-slate-700">횟수/수량</label>
+            <input id="formQty" type="number" min="1" max="50" value="1" required
+              class="h-10 w-full rounded-xl border border-amasvin-100 bg-milk px-3 text-center text-sm font-bold text-slate-900 focus:border-amasvin-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amasvin-500/20" />
+          </div>
+        </div>
+
+        <!-- Quick Branch Chips -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="mr-1 text-[11px] font-medium text-slate-400">빠른 입력:</span>
+          <button type="button" data-branch="강남대점" class="branch-preset rounded-lg bg-skyice px-2 py-1 text-[11px] font-semibold text-amasvin-700 transition hover:bg-amasvin-100">강남대점</button>
+          <button type="button" data-branch="강남역점" class="branch-preset rounded-lg bg-skyice px-2 py-1 text-[11px] font-semibold text-amasvin-700 transition hover:bg-amasvin-100">강남역점</button>
+          <button type="button" data-branch="홍대점" class="branch-preset rounded-lg bg-skyice px-2 py-1 text-[11px] font-semibold text-amasvin-700 transition hover:bg-amasvin-100">홍대점</button>
+          <button type="button" data-branch="부산대점" class="branch-preset rounded-lg bg-skyice px-2 py-1 text-[11px] font-semibold text-amasvin-700 transition hover:bg-amasvin-100">부산대점</button>
+        </div>
+
+        <div class="flex items-center justify-between rounded-2xl bg-amasvin-50 px-4 py-3">
+          <span class="text-xs font-semibold text-amasvin-700">예상 추가 기여금액</span>
+          <span id="formEstimatedPrice" class="text-base font-extrabold text-amasvin-700">4,300원</span>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button id="cancelAddModalBtn" type="button"
+            class="h-11 flex-1 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-600 transition hover:bg-slate-50">
+            취소
+          </button>
+          <button type="submit"
+            class="h-11 flex-[1.5] rounded-xl bg-amasvin-500 text-sm font-bold text-white shadow-sm shadow-amasvin-500/25 transition hover:bg-amasvin-600 active:scale-[0.98]">
+            인증하고 저장하기
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Record Confirm Modal -->
+  <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 p-4 backdrop-blur-[2px]">
+    <div class="fade-in w-full max-w-sm rounded-3xl bg-white p-5 shadow-2xl">
+      <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-rose-100 text-rose-600">
+        <i data-lucide="trash-2" class="h-5 w-5"></i>
+      </div>
+      <h3 class="mt-3 text-base font-extrabold text-slate-900">기록을 삭제할까요?</h3>
+      <p id="deleteModalDesc" class="mt-1 text-xs leading-relaxed text-slate-500">
+        삭제하려면 해당 참여자의 비밀번호를 입력해주세요.
+      </p>
+      <form id="deleteRecordForm" class="mt-4 space-y-3">
+        <div id="deletePwGroup">
+          <input id="deletePasswordInput" type="password" autocomplete="off" placeholder="비밀번호 입력"
+            class="h-10 w-full rounded-xl border border-slate-200 bg-milk px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-rose-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20" />
+          <p id="deletePwError" class="mt-1 hidden text-xs font-semibold text-rose-600">비밀번호가 일치하지 않습니다.</p>
+        </div>
+        <div class="flex gap-2">
+          <button id="cancelDeleteBtn" type="button"
+            class="h-10 flex-1 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600 hover:bg-slate-50">
+            취소
+          </button>
+          <button id="confirmDeleteBtn" type="submit"
+            class="h-10 flex-1 rounded-xl bg-rose-600 text-xs font-bold text-white hover:bg-rose-700">
+            삭제하기
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-[60] hidden -translate-x-1/2 items-center gap-2 rounded-2xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-lg">
+    <i data-lucide="check-circle-2" class="h-4 w-4 text-sky-400"></i>
+    <span id="toastText">저장되었습니다.</span>
+  </div>
+
+  <script>
+    // ▼▼▼ Supabase 설정 (Project Settings > API 에서 복사해 아래 두 줄만 교체하세요) ▼▼▼
+    const SUPABASE_URL = 'https://sgukyaeqpnxjiitsoftm.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_nMLQLP9b8IGym0tw0YnpJQ_U0IHRraa';
+    // ▲▲▲ 설정 완료 시 모든 방문자가 실시간으로 같은 순위·기록을 공유합니다 ▲▲▲
+
+    const STORAGE_KEY = 'dookkisvin_revival_v3';
+    const PASSWORD_REQUIRED_IDS = new Set(['glowoong', 'ilnyeopuppy', 'galtip']);
+
+    const isSupabaseConfigured =
+      typeof SUPABASE_URL === 'string' &&
+      SUPABASE_URL.startsWith('https://') &&
+      !SUPABASE_URL.includes('YOUR_SUPABASE_URL') &&
+      typeof SUPABASE_ANON_KEY === 'string' &&
+      SUPABASE_ANON_KEY.length > 20 &&
+      !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY') &&
+      window.supabase &&
+      typeof window.supabase.createClient === 'function';
+
+    const sb = isSupabaseConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    const CATEGORIES = [
+      '전체',
+      '프리미엄 하동녹차',
+      '버블 밀크티',
+      '버블라떼',
+      '아마스빈 흑당',
+      '목장 生 요거트',
+      '버블 스무디',
+      '버블 쉐이크',
+      '과일주스 버블티',
+      '호주에서 온 생과일',
+      '스페셜 버블티',
+      '버블 에이드',
+      '아이스티/과일차',
+      '아마스빈 카페',
+      '신메뉴/시즌',
+      '베이커리'
+    ];
+
+    // Amasvin menu dataset (Passorder reference prices, KRW)
+    const MENU_ITEMS = [
+      // 프리미엄 하동녹차
+      { id: 'hadong_bubble', name: '하동녹차 버블티', category: '프리미엄 하동녹차', price: 4300 },
+      { id: 'hadong_shake', name: '하동녹차 쉐이크', category: '프리미엄 하동녹차', price: 4500 },
+      { id: 'hadong_oreo', name: '하동녹차 오레오', category: '프리미엄 하동녹차', price: 4800 },
+
+      // 버블 밀크티
+      { id: 'taro_bubble', name: '타로버블티 (타로 밀크티)', category: '버블 밀크티', price: 4300 },
+      { id: 'earlgrey_milk', name: '얼그레이 밀크티', category: '버블 밀크티', price: 3900 },
+      { id: 'rooibos_milk', name: '루이보스 밀크티', category: '버블 밀크티', price: 3900 },
+      { id: 'assam_milk', name: '아쌈 밀크티', category: '버블 밀크티', price: 3900 },
+      { id: 'mint_milk', name: '민트 밀크티', category: '버블 밀크티', price: 4100 },
+      { id: 'choco_milk', name: '초코렛 밀크티', category: '버블 밀크티', price: 4100 },
+      { id: 'coconut_milk', name: '코코넛 밀크티', category: '버블 밀크티', price: 4300 },
+
+      // 버블라떼
+      { id: 'choco_bubble', name: '초코 버블티', category: '버블라떼', price: 4200 },
+      { id: 'real_choco59', name: '59% 리얼초코 버블티', category: '버블라떼', price: 4800 },
+      { id: 'white_choco', name: '화이트 초코 버블티', category: '버블라떼', price: 4200 },
+      { id: 'caramel_bubble', name: '카라멜 버블티', category: '버블라떼', price: 4200 },
+      { id: 'mint_choco_bubble', name: '민트초코 버블티', category: '버블라떼', price: 4200 },
+      { id: 'tiramisu_bubble', name: '티라미수 버블티', category: '버블라떼', price: 4200 },
+      { id: 'strawberry_coconut', name: '딸기코코넛 버블티', category: '버블라떼', price: 4500 },
+      { id: 'strawberry_latte', name: '딸기라떼', category: '버블라떼', price: 4500 },
+      { id: 'sweet_potato_bubble', name: '구운고구마버블티', category: '버블라떼', price: 4500 },
+
+      // 아마스빈 흑당
+      { id: 'brownsugar_bubble', name: '흑당 버블티', category: '아마스빈 흑당', price: 4200 },
+      { id: 'brownsugar_latte', name: '흑당 카페라떼', category: '아마스빈 흑당', price: 4500 },
+      { id: 'brownsugar_tiramisu', name: '흑당 티라미수', category: '아마스빈 흑당', price: 4300 },
+      { id: 'brownsugar_shake', name: '흑당쉐이크', category: '아마스빈 흑당', price: 4500 },
+      { id: 'brownsugar_greentea', name: '흑당그린티', category: '아마스빈 흑당', price: 4500 },
+      { id: 'brownsugar_earlgrey', name: '흑당얼그레이밀크티', category: '아마스빈 흑당', price: 4500 },
+
+      // 목장 生 요거트
+      { id: 'yogurt_plain', name: '플레인 요거트', category: '목장 生 요거트', price: 4300 },
+      { id: 'yogurt_strawberry', name: '딸기 요거트', category: '목장 生 요거트', price: 4500 },
+      { id: 'yogurt_blueberry', name: '블루베리 요거트', category: '목장 生 요거트', price: 4500 },
+      { id: 'yogurt_greenapple', name: '청사과 요거트', category: '목장 生 요거트', price: 4500 },
+      { id: 'yogurt_peach', name: '복숭아 요거트', category: '목장 生 요거트', price: 4500 },
+
+      // 버블 스무디
+      { id: 'smoothie_strawberry', name: '스트로베리 스무디', category: '버블 스무디', price: 4000 },
+      { id: 'smoothie_blueberry', name: '블루베리 스무디', category: '버블 스무디', price: 4000 },
+      { id: 'smoothie_greenapple', name: '그린애플 스무디', category: '버블 스무디', price: 4000 },
+      { id: 'smoothie_applemango', name: '애플망고 스무디', category: '버블 스무디', price: 4200 },
+      { id: 'smoothie_grapefruit', name: '자몽 스무디', category: '버블 스무디', price: 4200 },
+      { id: 'smoothie_yogerstrawberry', name: '요거스트로베리스무디', category: '버블 스무디', price: 4500 },
+
+      // 버블 쉐이크
+      { id: 'shake_taro', name: '타로 쉐이크', category: '버블 쉐이크', price: 4000 },
+      { id: 'shake_coconut', name: '코코넛 쉐이크', category: '버블 쉐이크', price: 4000 },
+      { id: 'shake_milk', name: '순수우유 쉐이크', category: '버블 쉐이크', price: 4000 },
+      { id: 'shake_choco_oreo', name: '초코 오레오 쉐이크', category: '버블 쉐이크', price: 4500 },
+      { id: 'shake_white_oreo', name: '화이트 오레오 쉐이크', category: '버블 쉐이크', price: 4500 },
+      { id: 'shake_mint_oreo', name: '민트 오레오 쉐이크', category: '버블 쉐이크', price: 4500 },
+      { id: 'shake_cafe_oreo', name: '카페 오레오 쉐이크', category: '버블 쉐이크', price: 4500 },
+      { id: 'shake_real_choco', name: '리얼 초코 쉐이크', category: '버블 쉐이크', price: 4500 },
+      { id: 'shake_milktea', name: '밀크티 쉐이크', category: '버블 쉐이크', price: 4000 },
+      { id: 'shake_sweet_potato', name: '구운고구마 쉐이크', category: '버블 쉐이크', price: 4800 },
+
+      // 과일주스 버블티
+      { id: 'juice_strawberry', name: '딸기 버블티', category: '과일주스 버블티', price: 4000 },
+      { id: 'juice_banana', name: '바나나 버블티', category: '과일주스 버블티', price: 4000 },
+      { id: 'juice_pineapple', name: '파인애플 버블티', category: '과일주스 버블티', price: 4000 },
+      { id: 'juice_greenapple', name: '청사과 버블티', category: '과일주스 버블티', price: 4000 },
+      { id: 'juice_kiwi', name: '키위 버블티', category: '과일주스 버블티', price: 4000 },
+      { id: 'juice_orange', name: '오렌지 버블티', category: '과일주스 버블티', price: 4000 },
+      { id: 'juice_strawberry_banana', name: '딸바 우유', category: '과일주스 버블티', price: 4200 },
+
+      // 호주에서 온 생과일
+      { id: 'au_sahara', name: '사하라', category: '호주에서 온 생과일', price: 4500 },
+      { id: 'au_oasis', name: '오아시스', category: '호주에서 온 생과일', price: 4500 },
+      { id: 'au_amazon', name: '아마존', category: '호주에서 온 생과일', price: 4500 },
+      { id: 'au_okiberry', name: '오키베리', category: '호주에서 온 생과일', price: 4500 },
+
+      // 스페셜 버블티
+      { id: 'spec_peach_black', name: '피치 블랙티', category: '스페셜 버블티', price: 3800 },
+      { id: 'spec_grapefruit_black', name: '자몽 블랙티', category: '스페셜 버블티', price: 3800 },
+      { id: 'spec_earlgrey_blue', name: '얼그레이 프렌치 블루', category: '스페셜 버블티', price: 3800 },
+      { id: 'spec_peppermint', name: '페퍼민트', category: '스페셜 버블티', price: 3800 },
+      { id: 'spec_sweet_muscat', name: '스윗머스캣그린티', category: '스페셜 버블티', price: 3800 },
+
+      // 버블 에이드
+      { id: 'ade_blueberry_soda', name: '블루베리 소다', category: '버블 에이드', price: 3200 },
+      { id: 'ade_raspberry_soda', name: '라즈베리 소다', category: '버블 에이드', price: 3200 },
+      { id: 'ade_grapefruit_soda', name: '자몽 소다', category: '버블 에이드', price: 3500 },
+      { id: 'ade_pineapple_soda', name: '파인애플 소다', category: '버블 에이드', price: 3500 },
+      { id: 'ade_lemon_water', name: '리얼 레몬 버블에이드(물)', category: '버블 에이드', price: 4300 },
+      { id: 'ade_lemon_sparkling', name: '리얼 레몬 버블에이드(탄산)', category: '버블 에이드', price: 4300 },
+      { id: 'ade_legra_water', name: '레자몽 버블에이드(물)', category: '버블 에이드', price: 4300 },
+      { id: 'ade_legra_sparkling', name: '레자몽 버블에이드(탄산)', category: '버블 에이드', price: 4300 },
+
+      // 아이스티/과일차
+      { id: 'tea_peach_ice', name: '복숭아 아이스티', category: '아이스티/과일차', price: 3200 },
+      { id: 'tea_lemon_ice', name: '레몬 아이스티', category: '아이스티/과일차', price: 3200 },
+      { id: 'tea_yuja', name: '유자차', category: '아이스티/과일차', price: 3200 },
+      { id: 'tea_grapefruit', name: '자몽차', category: '아이스티/과일차', price: 3200 },
+      { id: 'tea_raspberry', name: '라즈베리차', category: '아이스티/과일차', price: 3200 },
+
+      // 아마스빈 카페
+      { id: 'cafe_americano', name: '아메리카노', category: '아마스빈 카페', price: 1500 },
+      { id: 'cafe_hazelnut_ame', name: '헤이즐넛 아메리카노', category: '아마스빈 카페', price: 2500 },
+      { id: 'cafe_vanilla_ame', name: '바닐라 아메리카노', category: '아마스빈 카페', price: 2500 },
+      { id: 'cafe_latte', name: '카페라떼', category: '아마스빈 카페', price: 2900 },
+      { id: 'cafe_vanilla_latte', name: '바닐라 카페라떼', category: '아마스빈 카페', price: 3300 },
+      { id: 'cafe_hazelnut_latte', name: '헤이즐넛 카페라떼', category: '아마스빈 카페', price: 3300 },
+      { id: 'cafe_caramel_mac', name: '카라멜마끼아또', category: '아마스빈 카페', price: 3500 },
+      { id: 'cafe_mocha', name: '카페모카', category: '아마스빈 카페', price: 3500 },
+      { id: 'cafe_condensed_latte', name: '연유라떼', category: '아마스빈 카페', price: 3800 },
+
+      // 신메뉴/시즌 (구름목장·우베)
+      { id: 'new_choux_latte', name: '슈크림 카페라떼', category: '신메뉴/시즌', price: 4300 },
+      { id: 'new_choux_matcha', name: '슈크림 말차라떼', category: '신메뉴/시즌', price: 4500 },
+      { id: 'new_ranch_latte', name: '목장 라떼', category: '신메뉴/시즌', price: 3800 },
+      { id: 'new_ube_latte', name: '우베 라떼', category: '신메뉴/시즌', price: 4700 },
+      { id: 'new_matcha_ube', name: '말차 우베', category: '신메뉴/시즌', price: 4900 },
+      { id: 'new_sig_ube', name: '시그니처 우베', category: '신메뉴/시즌', price: 5300 },
+
+      // 베이커리
+      { id: 'bak_eggtart', name: '에그타르트', category: '베이커리', price: 2800 },
+      { id: 'bak_churros', name: '미니 츄러스', category: '베이커리', price: 3700 },
+      { id: 'bak_croffle', name: '크로플', category: '베이커리', price: 2800 },
+      { id: 'bak_walnut', name: '페스츄리 호두과자', category: '베이커리', price: 2700 },
+      { id: 'bak_bungeo_red', name: '미니붕어빵 (단팥)', category: '베이커리', price: 2500 },
+      { id: 'bak_bungeo_choux', name: '미니붕어빵 (슈크림)', category: '베이커리', price: 2500 },
+      { id: 'bak_coconut_cookie', name: '코코넛 쿠키', category: '베이커리', price: 3500 },
+      { id: 'bak_butter_cookie', name: '버터 사브레 쿠키', category: '베이커리', price: 3500 },
+      { id: 'bak_butter_bar', name: '버터 바', category: '베이커리', price: 3500 },
+      { id: 'bak_brownie', name: '리얼 브라우니', category: '베이커리', price: 3500 }
+    ];
+
+    const INITIAL_PEOPLE = [
+      { id: 'glowoong', name: '글로웅', role: 'participant', color: 'bg-amasvin-100 text-amasvin-700' },
+      { id: 'ilnyeopuppy', name: '일녀강아지', role: 'participant', color: 'bg-amber-100 text-amber-800' },
+      { id: 'galtip', name: '갤팁', role: 'participant', color: 'bg-taro-100 text-taro-600' },
+      { id: 'yunpo', name: '윤포공주님', role: 'non-participant', color: 'bg-slate-200 text-slate-600' }
+    ];
+
+    const INITIAL_RECORDS = [
+      { id: 'seed_1', personId: 'glowoong', menuId: 'hadong_bubble', branch: '강남대점', qty: 1 },
+      { id: 'seed_2', personId: 'glowoong', menuId: 'taro_bubble', branch: '강남대점', qty: 1 }
+    ];
+
+    const MENU_MAP = Object.fromEntries(MENU_ITEMS.map(m => [m.id, m]));
+    const PEOPLE_MAP = Object.fromEntries(INITIAL_PEOPLE.map(p => [p.id, p]));
+
+    let state = {
+      records: loadRecords(),
+      selectedPersonId: null,
+      selectedCategory: '전체',
+      menuFilter: 'all',
+      searchQuery: '',
+      expandedMenuId: null,
+      pendingDeleteRecord: null
+    };
+
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+      return INITIAL_RECORDS.map(r => ({ ...r }));
+    }
+
+    function saveRecords() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function updateSyncBadge(mode, text) {
+      const dot = document.getElementById('syncStatusDot');
+      const label = document.getElementById('syncStatusText');
+      if (!dot || !label) return;
+      if (mode === 'live') {
+        dot.className = 'h-1.5 w-1.5 rounded-full bg-emerald-300';
+      } else if (mode === 'error') {
+        dot.className = 'h-1.5 w-1.5 rounded-full bg-rose-300';
+      } else {
+        dot.className = 'h-1.5 w-1.5 rounded-full bg-amber-300';
+      }
+      label.textContent = text;
+    }
+
+    function mapDbRow(row) {
+      return {
+        id: row.id,
+        personId: row.person_id,
+        menuId: row.menu_id,
+        branch: row.branch,
+        qty: Number(row.qty) || 1
+      };
+    }
+
+    async function fetchSupabaseRecords() {
+      if (!sb) return;
+      try {
+        updateSyncBadge('loading', '데이터 불러오는 중...');
+        const { data, error } = await sb
+          .from('dookkisvin_records')
+          .select('id, person_id, menu_id, branch, qty, created_at')
+          .order('created_at', { ascending: true });
+        if (error) throw error;
+        state.records = (data || []).map(mapDbRow);
+        updateSyncBadge('live', '실시간 DB 연동됨');
+        if (state.selectedPersonId) renderDetailView();
+        else renderRankingView();
+      } catch (err) {
+        updateSyncBadge('error', 'DB 연결 오류 (설정 확인 필요)');
+        showToast('Supabase 연결에 실패했습니다. URL/Key 및 SQL을 확인해주세요.');
+      }
+    }
+
+    function subscribeRealtime() {
+      if (!sb) return;
+      try {
+        sb.channel('dookkisvin-live')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'dookkisvin_records' }, () => {
+            fetchSupabaseRecords();
+          })
+          .subscribe();
+      } catch (e) {
+        // Ignore realtime subscription errors
+      }
+    }
+
+    function formatWon(num) {
+      return Number(num || 0).toLocaleString('ko-KR') + '원';
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      toastText.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    function getPersonStats(personId) {
+      const personRecords = state.records.filter(r => r.personId === personId);
+      let totalAmount = 0;
+      let totalCount = 0;
+      const byMenu = {};
+      const branchTotals = {};
+
+      for (const rec of personRecords) {
+        const menu = MENU_MAP[rec.menuId];
+        if (!menu) continue;
+        const qty = Number(rec.qty) || 1;
+        const amount = menu.price * qty;
+        totalAmount += amount;
+        totalCount += qty;
+        branchTotals[rec.branch] = (branchTotals[rec.branch] || 0) + qty;
+
+        if (!byMenu[rec.menuId]) {
+          byMenu[rec.menuId] = { count: 0, amount: 0, branches: {} };
+        }
+        byMenu[rec.menuId].count += qty;
+        byMenu[rec.menuId].amount += amount;
+
+        if (!byMenu[rec.menuId].branches[rec.branch]) {
+          byMenu[rec.menuId].branches[rec.branch] = { count: 0, amount: 0, records: [] };
+        }
+        byMenu[rec.menuId].branches[rec.branch].count += qty;
+        byMenu[rec.menuId].branches[rec.branch].amount += amount;
+        byMenu[rec.menuId].branches[rec.branch].records.push(rec);
+      }
+
+      return { totalAmount, totalCount, byMenu, branchTotals };
+    }
+
+    function getRankedParticipants() {
+      const participants = INITIAL_PEOPLE.filter(p => p.role === 'participant').map(p => ({
+        ...p,
+        stats: getPersonStats(p.id)
+      }));
+
+      participants.sort((a, b) => {
+        if (b.stats.totalAmount !== a.stats.totalAmount) return b.stats.totalAmount - a.stats.totalAmount;
+        if (b.stats.totalCount !== a.stats.totalCount) return b.stats.totalCount - a.stats.totalCount;
+        return a.name.localeCompare(b.name, 'ko');
+      });
+
+      return participants.map((p, idx) => ({
+        ...p,
+        rank: p.stats.totalAmount > 0 ? idx + 1 : null
+      }));
+    }
+
+    function getRankedBranches() {
+      const map = {};
+      for (const rec of state.records) {
+        const menu = MENU_MAP[rec.menuId];
+        if (!menu) continue;
+        const qty = Number(rec.qty) || 1;
+        const amount = menu.price * qty;
+        if (!map[rec.branch]) {
+          map[rec.branch] = { branch: rec.branch, count: 0, amount: 0, visitors: new Set() };
+        }
+        map[rec.branch].count += qty;
+        map[rec.branch].amount += amount;
+        const person = PEOPLE_MAP[rec.personId];
+        if (person) map[rec.branch].visitors.add(person.name);
+      }
+
+      return Object.values(map).sort((a, b) => {
+        if (b.count !== a.count) return b.count - a.count;
+        if (b.amount !== a.amount) return b.amount - a.amount;
+        return a.branch.localeCompare(b.branch, 'ko');
+      }).map((b, idx) => ({
+        ...b,
+        rank: idx + 1,
+        visitorNames: Array.from(b.visitors)
+      }));
+    }
+
+    function renderRankingView() {
+      const ranked = getRankedParticipants();
+      const branches = getRankedBranches();
+      const nonParticipants = INITIAL_PEOPLE.filter(p => p.role === 'non-participant').map(p => ({
+        ...p,
+        stats: getPersonStats(p.id)
+      }));
+
+      let grandTotal = 0;
+      let grandCount = 0;
+      for (const rec of state.records) {
+        const menu = MENU_MAP[rec.menuId];
+        if (!menu) continue;
+        const qty = Number(rec.qty) || 1;
+        grandTotal += menu.price * qty;
+        grandCount += qty;
+      }
+
+      document.getElementById('kpiTotalAmount').textContent = formatWon(grandTotal);
+      document.getElementById('kpiTotalCount').textContent = `${grandCount}건`;
+      document.getElementById('kpiParticipantCount').textContent = `${ranked.length}명`;
+      document.getElementById('kpiNonParticipantCount').textContent = `${nonParticipants.length}명`;
+      document.getElementById('kpiTopBranch').textContent = branches.length
+        ? `${branches[0].branch} (${branches[0].count}회)`
+        : '기록 없음';
+      document.getElementById('participantBadge').textContent = `${ranked.length}명`;
+      document.getElementById('branchCountBadge').textContent = `${branches.length}곳`;
+      document.getElementById('nonParticipantBadge').textContent = `${nonParticipants.length}명`;
+
+      // Participant list HTML
+      const pListEl = document.getElementById('participantList');
+      pListEl.innerHTML = ranked.map((p) => {
+        const rankDisplay = p.rank === 1
+          ? '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-xs font-extrabold text-amber-700 ring-1 ring-amber-300/70">1위</span>'
+          : p.rank === 2
+          ? '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-200/80 text-xs font-extrabold text-slate-700">2위</span>'
+          : p.rank === 3
+          ? '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-xs font-extrabold text-orange-800">3위</span>'
+          : '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-xs font-bold text-slate-400">-</span>';
+
+        const pBranches = Object.keys(p.stats.branchTotals);
+        const menuKinds = Object.keys(p.stats.byMenu).length;
+        const subText = p.stats.totalCount > 0
+          ? `${menuKinds}종 메뉴 · ${p.stats.totalCount}회 · ${escapeHtml(pBranches.slice(0, 2).join(', '))}${pBranches.length > 2 ? ' 외' : ''}`
+          : '아직 주문 기록이 없습니다';
+
+        const pct = grandTotal > 0 ? Math.round((p.stats.totalAmount / grandTotal) * 100) : 0;
+
+        return `
+          <li>
+            <button type="button" data-person-id="${escapeHtml(p.id)}"
+              class="person-row flex w-full items-center gap-3 px-4 py-3.5 text-left transition hover:bg-amasvin-50/70 active:bg-amasvin-100/50 sm:px-5 sm:py-4">
+              ${rankDisplay}
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold ${p.color}">
+                ${escapeHtml(p.name.charAt(0))}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="truncate text-sm font-extrabold text-slate-900 sm:text-base">${escapeHtml(p.name)}</span>
+                  ${p.rank === 1 ? '<span class="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700 ring-1 ring-amber-200/80">기여왕</span>' : ''}
+                </div>
+                <p class="mt-0.5 truncate text-xs text-slate-500">${subText}</p>
+                ${p.stats.totalAmount > 0 ? `
+                  <div class="mt-1.5 h-1.5 w-full max-w-[160px] overflow-hidden rounded-full bg-amasvin-50">
+                    <div class="h-full rounded-full bg-amasvin-500" style="width:${Math.max(pct, 6)}%"></div>
+                  </div>
+                ` : ''}
+              </div>
+              <div class="shrink-0 text-right">
+                <p class="text-sm font-extrabold ${p.stats.totalAmount > 0 ? 'text-amasvin-600' : 'text-slate-400'} sm:text-base">
+                  ${formatWon(p.stats.totalAmount)}
+                </p>
+                <p class="text-[11px] font-medium text-slate-400">${p.stats.totalCount}회</p>
+              </div>
+              <i data-lucide="chevron-right" class="h-4 w-4 shrink-0 text-slate-300"></i>
+            </button>
+          </li>
+        `;
+      }).join('');
+
+      // Branch ranking list HTML
+      const bListEl = document.getElementById('branchRankingList');
+      if (branches.length === 0) {
+        bListEl.innerHTML = `
+          <li class="px-5 py-8 text-center text-xs font-medium text-slate-400">
+            아직 등록된 지점 이용 기록이 없습니다.
+          </li>
+        `;
+      } else {
+        bListEl.innerHTML = branches.map(b => {
+          const pct = grandCount > 0 ? Math.round((b.count / grandCount) * 100) : 0;
+          const rankBadge = b.rank === 1
+            ? '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amasvin-500 text-xs font-extrabold text-white shadow-sm">1위</span>'
+            : b.rank === 2
+            ? '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amasvin-100 text-xs font-extrabold text-amasvin-700">2위</span>'
+            : `<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-xs font-bold text-slate-500">${b.rank}위</span>`;
+
+          return `
+            <li class="flex items-center gap-3 px-4 py-3.5 sm:px-5">
+              ${rankBadge}
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amasvin-50 text-amasvin-600">
+                <i data-lucide="map-pin" class="h-4 w-4"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="truncate text-sm font-extrabold text-slate-900">아마스빈 ${escapeHtml(b.branch)}</span>
+                  ${b.rank === 1 ? '<span class="rounded-full bg-amasvin-50 px-2 py-0.5 text-[10px] font-bold text-amasvin-700">인기 1위</span>' : ''}
+                </div>
+                <p class="mt-0.5 truncate text-xs text-slate-500">
+                  방문자: ${escapeHtml(b.visitorNames.join(', '))} · 비중 ${pct}%
+                </p>
+                <div class="mt-1.5 h-1.5 w-full max-w-[160px] overflow-hidden rounded-full bg-amasvin-50">
+                  <div class="h-full rounded-full bg-amasvin-400" style="width:${Math.max(pct, 8)}%"></div>
+                </div>
+              </div>
+              <div class="shrink-0 text-right">
+                <p class="text-sm font-extrabold text-amasvin-600">${b.count}회</p>
+                <p class="text-[11px] font-medium text-slate-400">${formatWon(b.amount)}</p>
+              </div>
+            </li>
+          `;
+        }).join('');
+      }
+
+      // Non-participant list HTML
+      const npListEl = document.getElementById('nonParticipantList');
+      npListEl.innerHTML = nonParticipants.map(p => {
+        const hasRecords = p.stats.totalCount > 0;
+        const npBranches = Object.keys(p.stats.branchTotals);
+        const subText = hasRecords
+          ? `${p.stats.totalCount}회 · ${escapeHtml(npBranches.join(', '))}`
+          : '비참여자 · 메뉴별 기록 0회';
+
+        return `
+          <li>
+            <button type="button" data-person-id="${escapeHtml(p.id)}"
+              class="person-row flex w-full items-center gap-3 px-4 py-3.5 text-left transition hover:bg-slate-50 active:bg-slate-100/70 sm:px-5 sm:py-4">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-[10px] font-bold text-slate-400">제외</span>
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold ${p.color}">
+                ${escapeHtml(p.name.charAt(0))}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="truncate text-sm font-bold text-slate-700 sm:text-base">${escapeHtml(p.name)}</span>
+                  <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-500">비참여자</span>
+                </div>
+                <p class="mt-0.5 truncate text-xs text-slate-400">${subText}</p>
+              </div>
+              <div class="shrink-0 text-right">
+                <p class="text-sm font-bold ${hasRecords ? 'text-slate-700' : 'text-slate-400'} sm:text-base">
+                  ${formatWon(p.stats.totalAmount)}
+                </p>
+                <p class="text-[11px] font-medium text-slate-400">${p.stats.totalCount}회</p>
+              </div>
+              <i data-lucide="chevron-right" class="h-4 w-4 shrink-0 text-slate-300"></i>
+            </button>
+          </li>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.person-row').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openPersonDetail(btn.getAttribute('data-person-id'));
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function openPersonDetail(personId) {
+      state.selectedPersonId = personId;
+      state.selectedCategory = '전체';
+      state.searchQuery = '';
+      state.expandedMenuId = null;
+      state.menuFilter = 'all';
+      document.getElementById('menuSearchInput').value = '';
+
+      document.getElementById('rankingView').classList.add('hidden');
+      document.getElementById('detailView').classList.remove('hidden');
+      renderDetailView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closePersonDetail() {
+      state.selectedPersonId = null;
+      state.expandedMenuId = null;
+      document.getElementById('detailView').classList.add('hidden');
+      document.getElementById('rankingView').classList.remove('hidden');
+      renderRankingView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderDetailView() {
+      const person = PEOPLE_MAP[state.selectedPersonId];
+      if (!person) return;
+
+      const ranked = getRankedParticipants();
+      const rankedEntry = ranked.find(r => r.id === person.id);
+      const stats = getPersonStats(person.id);
+
+      const avatar = document.getElementById('detailAvatar');
+      avatar.className = `flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-lg font-extrabold ${person.color}`;
+      avatar.textContent = person.name.charAt(0);
+
+      document.getElementById('detailName').textContent = person.name;
+      const roleBadge = document.getElementById('detailRoleBadge');
+      if (person.role === 'participant') {
+        const rankText = rankedEntry && rankedEntry.rank ? `${rankedEntry.rank}위` : '순위 없음';
+        roleBadge.className = 'rounded-full bg-amasvin-100 px-2.5 py-0.5 text-[11px] font-bold text-amasvin-700';
+        roleBadge.textContent = `참여자 · ${rankText}`;
+      } else {
+        roleBadge.className = 'rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] font-bold text-slate-600';
+        roleBadge.textContent = '비참여자';
+      }
+
+      const branchEntries = Object.entries(stats.branchTotals).sort((a, b) => b[1] - a[1]);
+      document.getElementById('detailBranchesSummary').textContent = branchEntries.length
+        ? `방문 지점: ${branchEntries.map(([b, c]) => `${b}(${c}회)`).join(', ')}`
+        : '방문 지점: 아직 기록 없음';
+
+      document.getElementById('detailTotalAmount').textContent = formatWon(stats.totalAmount);
+      document.getElementById('detailTotalCount').textContent = `총 ${stats.totalCount}회 주문`;
+
+      const eatenCount = Object.keys(stats.byMenu).length;
+      document.getElementById('allMenuCountLabel').textContent = String(MENU_ITEMS.length);
+      document.getElementById('eatenMenuCountLabel').textContent = String(eatenCount);
+
+      const allBtn = document.getElementById('filterAllBtn');
+      const eatenBtn = document.getElementById('filterEatenBtn');
+      if (state.menuFilter === 'all') {
+        allBtn.className = 'flex-1 rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-slate-900 shadow-sm transition sm:flex-none';
+        eatenBtn.className = 'flex-1 rounded-lg px-3 py-1.5 text-xs font-bold text-slate-500 transition hover:text-slate-900 sm:flex-none';
+      } else {
+        eatenBtn.className = 'flex-1 rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-slate-900 shadow-sm transition sm:flex-none';
+        allBtn.className = 'flex-1 rounded-lg px-3 py-1.5 text-xs font-bold text-slate-500 transition hover:text-slate-900 sm:flex-none';
+      }
+
+      const chipsEl = document.getElementById('categoryChips');
+      chipsEl.innerHTML = CATEGORIES.map(cat => {
+        const active = state.selectedCategory === cat;
+        return `
+          <button type="button" data-category="${escapeHtml(cat)}"
+            class="cat-chip shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+              active
+                ? 'bg-amasvin-600 text-white shadow-sm'
+                : 'border border-amasvin-100 bg-white text-slate-600 hover:bg-amasvin-50'
+            }">
+            ${escapeHtml(cat)}
+          </button>
+        `;
+      }).join('');
+
+      chipsEl.querySelectorAll('.cat-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedCategory = btn.getAttribute('data-category');
+          renderDetailView();
+        });
+      });
+
+      const q = state.searchQuery.trim().toLowerCase();
+      let filtered = MENU_ITEMS.filter(item => {
+        if (state.selectedCategory !== '전체' && item.category !== state.selectedCategory) return false;
+        if (state.menuFilter === 'eaten' && !stats.byMenu[item.id]) return false;
+        if (q && !item.name.toLowerCase().includes(q) && !item.category.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        const ac = stats.byMenu[a.id] ? stats.byMenu[a.id].count : 0;
+        const bc = stats.byMenu[b.id] ? stats.byMenu[b.id].count : 0;
+        if (bc !== ac) return bc - ac;
+        return 0;
+      });
+
+      document.getElementById('filteredMenuInfo').textContent = `표시 메뉴 ${filtered.length}개 · 먹은 메뉴 ${eatenCount}종`;
+
+      const container = document.getElementById('menuListContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-3xl border border-dashed border-amasvin-200 bg-white/80 px-6 py-12 text-center">
+            <i data-lucide="coffee" class="mx-auto h-8 w-8 text-amasvin-200"></i>
+            <p class="mt-2.5 text-sm font-bold text-slate-600">조건에 맞는 메뉴가 없어요</p>
+            <p class="mt-1 text-xs text-slate-400">검색어를 바꾸거나 '전체 메뉴'로 전환해보세요.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = `
+        <ul class="divide-y divide-amasvin-50 overflow-hidden rounded-3xl border border-amasvin-100 bg-white shadow-sm">
+          ${filtered.map(item => {
+            const info = stats.byMenu[item.id];
+            const count = info ? info.count : 0;
+            const amount = info ? info.amount : 0;
+            const isExpanded = state.expandedMenuId === item.id;
+            const branches = info ? Object.entries(info.branches).sort((a, b) => b[1].count - a[1].count) : [];
+
+            return `
+              <li class="${isExpanded ? 'bg-amasvin-50/50' : ''}">
+                <button type="button" data-menu-id="${escapeHtml(item.id)}"
+                  class="menu-item-btn flex w-full items-center gap-3 px-4 py-3.5 text-left transition hover:bg-amasvin-50/60 sm:px-5">
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="text-sm font-bold ${count > 0 ? 'text-slate-900' : 'text-slate-700'}">${escapeHtml(item.name)}</span>
+                      <span class="rounded-md bg-skyice px-1.5 py-0.5 text-[10px] font-semibold text-amasvin-700">${escapeHtml(item.category)}</span>
+                    </div>
+                    <p class="mt-0.5 text-xs text-slate-400">
+                      단가 ${formatWon(item.price)}
+                      ${count > 0 ? ` · <span class="font-semibold text-amasvin-600">합계 ${formatWon(amount)}</span>` : ''}
+                    </p>
+                  </div>
+
+                  <div class="flex shrink-0 items-center gap-2">
+                    <span class="inline-flex min-w-[46px] items-center justify-center rounded-full px-2.5 py-1 text-xs font-extrabold ${
+                      count > 0
+                        ? 'bg-amasvin-500 text-white shadow-sm'
+                        : 'bg-slate-100 text-slate-400'
+                    }">
+                      ${count}회
+                    </span>
+                    <i data-lucide="chevron-down" class="h-4 w-4 text-slate-400 transition-transform duration-200 ${isExpanded ? 'rotate-180 text-amasvin-600' : ''}"></i>
+                  </div>
+                </button>
+
+                ${isExpanded ? `
+                  <div class="accordion-content border-t border-amasvin-100 bg-white/95 px-4 py-3.5 sm:px-5">
+                    <div class="flex items-center justify-between">
+                      <p class="text-[11px] font-extrabold text-slate-500">지점별 섭취 내역</p>
+                      <button type="button" data-quick-add-menu="${escapeHtml(item.id)}"
+                        class="quick-add-btn inline-flex items-center gap-1 rounded-lg bg-amasvin-50 px-2.5 py-1 text-[11px] font-bold text-amasvin-700 transition hover:bg-amasvin-100">
+                        <i data-lucide="plus" class="h-3.5 w-3.5"></i>
+                        이 메뉴 추가
+                      </button>
+                    </div>
+
+                    ${branches.length > 0 ? `
+                      <div class="mt-2.5 space-y-2">
+                        ${branches.map(([branchName, bInfo]) => `
+                          <div class="flex items-center justify-between rounded-xl border border-amasvin-100 bg-milk px-3 py-2.5">
+                            <div class="flex items-center gap-2">
+                              <i data-lucide="map-pin" class="h-4 w-4 text-amasvin-500"></i>
+                              <span class="text-xs font-bold text-slate-900 sm:text-sm">${escapeHtml(branchName)}</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                              <span class="text-xs font-bold text-amasvin-700">${bInfo.count}회 · ${formatWon(bInfo.amount)}</span>
+                              <button type="button" title="기록 1건 삭제" data-del-record="${escapeHtml(bInfo.records[bInfo.records.length - 1].id)}"
+                                class="del-record-btn rounded-lg p-1 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600">
+                                <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+                              </button>
+                            </div>
+                          </div>
+                        `).join('')}
+                      </div>
+                    ` : `
+                      <div class="mt-2.5 rounded-xl bg-slate-50 px-3 py-3 text-center text-xs text-slate-400">
+                        아직 이 메뉴의 섭취 지점 기록이 없습니다.
+                      </div>
+                    `}
+                  </div>
+                ` : ''}
+              </li>
+            `;
+          }).join('')}
+        </ul>
+      `;
+
+      container.querySelectorAll('.menu-item-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const menuId = btn.getAttribute('data-menu-id');
+          state.expandedMenuId = state.expandedMenuId === menuId ? null : menuId;
+          renderDetailView();
+        });
+      });
+
+      container.querySelectorAll('.quick-add-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openAddModal({ personId: state.selectedPersonId, menuId: btn.getAttribute('data-quick-add-menu') });
+        });
+      });
+
+      container.querySelectorAll('.del-record-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const recId = btn.getAttribute('data-del-record');
+          const rec = state.records.find(r => String(r.id) === String(recId));
+          if (rec) openDeleteModal(rec);
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function populateModalSelects() {
+      const personSel = document.getElementById('formPerson');
+      personSel.innerHTML = INITIAL_PEOPLE.map(p =>
+        `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (${p.role === 'participant' ? '참여자' : '비참여자'})</option>`
+      ).join('');
+
+      const menuSel = document.getElementById('formMenu');
+      const grouped = {};
+      for (const item of MENU_ITEMS) {
+        if (!grouped[item.category]) grouped[item.category] = [];
+        grouped[item.category].push(item);
+      }
+
+      menuSel.innerHTML = Object.entries(grouped).map(([cat, items]) => `
+        <optgroup label="${escapeHtml(cat)}">
+          ${items.map(item =>
+            `<option value="${escapeHtml(item.id)}">${escapeHtml(item.name)} — ${formatWon(item.price)}</option>`
+          ).join('')}
+        </optgroup>
+      `).join('');
+    }
+
+    function syncPasswordField() {
+      const personId = document.getElementById('formPerson').value;
+      const person = PEOPLE_MAP[personId];
+      const requiredPw = PASSWORD_REQUIRED_IDS.has(personId);
+      const group = document.getElementById('passwordFieldGroup');
+      const notice = document.getElementById('noPasswordNotice');
+      const labelPerson = document.getElementById('passwordLabelPerson');
+      const pwInput = document.getElementById('formPassword');
+      const errMsg = document.getElementById('passwordErrorMsg');
+
+      errMsg.classList.add('hidden');
+      pwInput.classList.remove('border-rose-400', 'ring-rose-200');
+      pwInput.value = '';
+      pwInput.type = 'password';
+      const icon = document.getElementById('togglePasswordIcon');
+      if (icon) icon.setAttribute('data-lucide', 'eye');
+
+      if (requiredPw) {
+        group.classList.remove('hidden');
+        notice.classList.add('hidden');
+        labelPerson.textContent = person ? person.name : '';
+        pwInput.setAttribute('required', 'required');
+      } else {
+        group.classList.add('hidden');
+        notice.classList.remove('hidden');
+        pwInput.removeAttribute('required');
+      }
+      lucide.createIcons();
+    }
+
+    function updateFormEstimate() {
+      const menuId = document.getElementById('formMenu').value;
+      const qty = Math.max(1, parseInt(document.getElementById('formQty').value, 10) || 1);
+      const menu = MENU_MAP[menuId];
+      const est = menu ? menu.price * qty : 0;
+      document.getElementById('formEstimatedPrice').textContent = formatWon(est);
+    }
+
+    function openAddModal(defaults = {}) {
+      const modal = document.getElementById('addModal');
+      if (defaults.personId) document.getElementById('formPerson').value = defaults.personId;
+      else if (state.selectedPersonId) document.getElementById('formPerson').value = state.selectedPersonId;
+
+      if (defaults.menuId) document.getElementById('formMenu').value = defaults.menuId;
+      document.getElementById('formBranch').value = defaults.branch || '강남대점';
+      document.getElementById('formQty').value = '1';
+      syncPasswordField();
+      updateFormEstimate();
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAddModal() {
+      const modal = document.getElementById('addModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openDeleteModal(rec) {
+      state.pendingDeleteRecord = rec;
+      const person = PEOPLE_MAP[rec.personId];
+      const menu = MENU_MAP[rec.menuId];
+      const needPw = PASSWORD_REQUIRED_IDS.has(rec.personId);
+
+      document.getElementById('deleteModalDesc').textContent =
+        `${person ? person.name : ''} · ${menu ? menu.name : ''} (${rec.branch} · ${rec.qty}회) 기록을 삭제하시겠어요?` +
+        (needPw ? ' 본인 비밀번호가 필요합니다.' : '');
+      document.getElementById('deletePasswordInput').value = '';
+      document.getElementById('deletePwError').classList.add('hidden');
+      document.getElementById('deletePwGroup').classList.toggle('hidden', !needPw);
+
+      const modal = document.getElementById('deleteModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeDeleteModal() {
+      state.pendingDeleteRecord = null;
+      const modal = document.getElementById('deleteModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function init() {
+      populateModalSelects();
+      renderRankingView();
+
+      document.getElementById('brandHomeBtn').addEventListener('click', () => {
+        if (state.selectedPersonId) closePersonDetail();
+      });
+      document.getElementById('backToListBtn').addEventListener('click', closePersonDetail);
+      document.getElementById('addForPersonBtn').addEventListener('click', () => {
+        openAddModal({ personId: state.selectedPersonId });
+      });
+
+      document.getElementById('menuSearchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderDetailView();
+      });
+
+      document.getElementById('filterAllBtn').addEventListener('click', () => {
+        state.menuFilter = 'all';
+        renderDetailView();
+      });
+      document.getElementById('filterEatenBtn').addEventListener('click', () => {
+        state.menuFilter = 'eaten';
+        renderDetailView();
+      });
+
+      document.getElementById('openAddModalBtn').addEventListener('click', () => openAddModal());
+      document.getElementById('closeAddModalBtn').addEventListener('click', closeAddModal);
+      document.getElementById('cancelAddModalBtn').addEventListener('click', closeAddModal);
+      document.getElementById('addModal').addEventListener('click', (e) => {
+        if (e.target.id === 'addModal') closeAddModal();
+      });
+
+      document.getElementById('formPerson').addEventListener('change', syncPasswordField);
+      document.getElementById('formPassword').addEventListener('input', () => {
+        document.getElementById('passwordErrorMsg').classList.add('hidden');
+        document.getElementById('formPassword').classList.remove('border-rose-400', 'ring-rose-200');
+      });
+
+      document.getElementById('togglePasswordBtn').addEventListener('click', () => {
+        const input = document.getElementById('formPassword');
+        const icon = document.getElementById('togglePasswordIcon');
+        const isPw = input.type === 'password';
+        input.type = isPw ? 'text' : 'password';
+        if (icon) icon.setAttribute('data-lucide', isPw ? 'eye-off' : 'eye');
+        lucide.createIcons();
+      });
+
+      document.getElementById('formMenu').addEventListener('change', updateFormEstimate);
+      document.getElementById('formQty').addEventListener('input', updateFormEstimate);
+
+      document.querySelectorAll('.branch-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('formBranch').value = btn.getAttribute('data-branch');
+        });
+      });
+
+      document.getElementById('addRecordForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const personId = document.getElementById('formPerson').value;
+        const menuId = document.getElementById('formMenu').value;
+        const branch = document.getElementById('formBranch').value.trim();
+        const qty = Math.max(1, parseInt(document.getElementById('formQty').value, 10) || 1);
+        const needPw = PASSWORD_REQUIRED_IDS.has(personId);
+        const enteredPw = document.getElementById('formPassword').value.trim();
+        const errMsg = document.getElementById('passwordErrorMsg');
+        const pwInput = document.getElementById('formPassword');
+
+        if (!branch) return;
+
+        if (needPw && !enteredPw) {
+          errMsg.textContent = '비밀번호를 입력해주세요.';
+          errMsg.classList.remove('hidden');
+          pwInput.classList.add('border-rose-400', 'ring-rose-200');
+          pwInput.focus();
+          return;
+        }
+
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        const prevText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = '저장 중...';
+
+        try {
+          if (sb) {
+            const { data, error } = await sb.rpc('add_dookkisvin_record', {
+              p_person_id: personId,
+              p_password: enteredPw,
+              p_menu_id: menuId,
+              p_branch: branch,
+              p_qty: qty
+            });
+            if (error) {
+              errMsg.textContent = error.message && error.message.includes('비밀번호')
+                ? '비밀번호가 일치하지 않습니다. 다시 확인해주세요.'
+                : (error.message || '저장에 실패했습니다.');
+              errMsg.classList.remove('hidden');
+              pwInput.classList.add('border-rose-400', 'ring-rose-200');
+              pwInput.focus();
+              return;
+            }
+            if (data) state.records.push(mapDbRow(data));
+          } else {
+            state.records.push({
+              id: 'local_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              personId,
+              menuId,
+              branch,
+              qty
+            });
+            saveRecords();
+          }
+
+          closeAddModal();
+          if (state.selectedPersonId === personId) {
+            state.expandedMenuId = menuId;
+            renderDetailView();
+          } else if (state.selectedPersonId) {
+            renderDetailView();
+          } else {
+            renderRankingView();
+          }
+
+          const menu = MENU_MAP[menuId];
+          const person = PEOPLE_MAP[personId];
+          showToast(
+            sb
+              ? `${person.name} · ${menu.name} (${branch}) 실시간 저장 완료!`
+              : `${person.name} · ${menu.name} (${branch}) 미리보기 저장 완료`
+          );
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = prevText;
+        }
+      });
+
+      document.getElementById('cancelDeleteBtn').addEventListener('click', closeDeleteModal);
+      document.getElementById('deleteModal').addEventListener('click', (e) => {
+        if (e.target.id === 'deleteModal') closeDeleteModal();
+      });
+      document.getElementById('deletePasswordInput').addEventListener('input', () => {
+        document.getElementById('deletePwError').classList.add('hidden');
+      });
+      document.getElementById('deleteRecordForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const rec = state.pendingDeleteRecord;
+        if (!rec) return;
+        const needPw = PASSWORD_REQUIRED_IDS.has(rec.personId);
+        const enteredPw = document.getElementById('deletePasswordInput').value.trim();
+        const errEl = document.getElementById('deletePwError');
+
+        if (needPw && !enteredPw) {
+          errEl.textContent = '비밀번호를 입력해주세요.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const confirmBtn = document.getElementById('confirmDeleteBtn');
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = '삭제 중...';
+
+        try {
+          if (sb) {
+            const { error } = await sb.rpc('delete_dookkisvin_record', {
+              p_record_id: rec.id,
+              p_password: enteredPw
+            });
+            if (error) {
+              errEl.textContent = error.message && error.message.includes('비밀번호')
+                ? '비밀번호가 일치하지 않습니다.'
+                : (error.message || '삭제에 실패했습니다.');
+              errEl.classList.remove('hidden');
+              return;
+            }
+          }
+          state.records = state.records.filter(r => String(r.id) !== String(rec.id));
+          if (!sb) saveRecords();
+          closeDeleteModal();
+          if (state.selectedPersonId) renderDetailView();
+          else renderRankingView();
+          showToast('기록이 삭제되었습니다.');
+        } finally {
+          confirmBtn.disabled = false;
+          confirmBtn.textContent = '삭제하기';
+        }
+      });
+
+      lucide.createIcons();
+      if (sb) {
+        fetchSupabaseRecords();
+        subscribeRealtime();
+      } else {
+        updateSyncBadge('preview', 'Supabase 연결 대기 · 미리보기');
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
