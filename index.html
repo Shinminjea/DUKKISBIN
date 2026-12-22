@@ -400,6 +400,24 @@
           <button type="button" data-branch="부산대점" class="branch-preset rounded-lg bg-skyice px-2 py-1 text-[11px] font-semibold text-amasvin-700 transition hover:bg-amasvin-100">부산대점</button>
         </div>
 
+        <!-- Extra Options / Toppings -->
+        <div class="space-y-2 rounded-2xl border border-amasvin-100 bg-milk/70 p-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">추가 옵션 / 토핑 (선택)</span>
+            <span id="formExtraTotalBadge" class="text-[11px] font-bold text-amasvin-600">+0원</span>
+          </div>
+          <div id="extraOptionList" class="grid grid-cols-2 gap-1.5">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 pt-1">
+            <input id="customOptName" type="text" placeholder="직접 입력 옵션명"
+              class="col-span-2 h-8 rounded-lg border border-amasvin-100 bg-white px-2.5 text-[11px] text-slate-900 placeholder:text-slate-400 focus:border-amasvin-500 focus:outline-none" />
+            <input id="customOptPrice" type="number" min="0" step="100" placeholder="금액(원)"
+              class="h-8 rounded-lg border border-amasvin-100 bg-white px-2 text-right text-[11px] font-semibold text-slate-900 placeholder:text-slate-400 focus:border-amasvin-500 focus:outline-none" />
+          </div>
+          <p class="text-[10px] text-slate-400">※ 지점별 옵션 가격은 다를 수 있어 직접 입력으로 조정할 수 있습니다.</p>
+        </div>
+
         <div class="flex items-center justify-between rounded-2xl bg-amasvin-50 px-4 py-3">
           <span class="text-xs font-semibold text-amasvin-700">예상 추가 기여금액</span>
           <span id="formEstimatedPrice" class="text-base font-extrabold text-amasvin-700">4,300원</span>
@@ -644,6 +662,51 @@
     ];
 
     // Amasvin menu dataset (Passorder reference prices, KRW)
+    // Extra options / toppings (점보 +1,200원 / 티·커피 점보 +1,000원, 펄 추가 +500원, 기타 선택 옵션)
+    const EXTRA_OPTIONS = [
+      { id: 'jumbo', label: '점보 사이즈업', price: 1200, teaCoffeePrice: 1000 },
+      { id: 'pearl', label: '타피오카 펄 추가', price: 500 },
+      { id: 'creamcheese', label: '크림치즈폼 추가', price: 1000 },
+      { id: 'oreo', label: '오레오 추가', price: 500 },
+      { id: 'shot', label: '샷 추가', price: 500 },
+      { id: 'ice_up', label: 'ICE 변경', price: 300 }
+    ];
+
+    function getOptionPrice(opt, menuId) {
+      const menu = MENU_MAP[menuId];
+      if (opt.id === 'jumbo' && menu && (menu.category === '아이스티/과일차' || menu.category === '아마스빈 카페')) {
+        return opt.teaCoffeePrice || opt.price;
+      }
+      return opt.price;
+    }
+
+    function encodeBranchWithOptions(branchName, selectedOpts, extraPrice) {
+      const cleanBranch = String(branchName || '').trim().replace(/\|\|/g, ' ');
+      if (!selectedOpts.length && !extraPrice) return cleanBranch;
+      const optLabel = selectedOpts.join(', ');
+      return `${cleanBranch}||${optLabel}||${Number(extraPrice) || 0}`;
+    }
+
+    function parseRecordBranch(rawBranch) {
+      const str = String(rawBranch || '');
+      const parts = str.split('||');
+      if (parts.length >= 3) {
+        return {
+          branchName: parts[0].trim() || str,
+          optionsText: parts[1].trim(),
+          extraPrice: Math.max(0, Number(parts[2]) || 0)
+        };
+      }
+      return { branchName: str.trim(), optionsText: '', extraPrice: 0 };
+    }
+
+    function getRecordUnitPrice(rec) {
+      const menu = MENU_MAP[rec.menuId];
+      const base = menu ? menu.price : 0;
+      const parsed = parseRecordBranch(rec.branch);
+      return base + parsed.extraPrice;
+    }
+
     const MENU_ITEMS = [
       // 프리미엄 하동녹차
       { id: 'hadong_bubble', name: '하동녹차 버블티', category: '프리미엄 하동녹차', price: 4300 },
@@ -1243,11 +1306,13 @@
       for (const rec of personRecords) {
         const menu = MENU_MAP[rec.menuId];
         if (!menu) continue;
+        const parsed = parseRecordBranch(rec.branch);
+        const bName = parsed.branchName;
         const qty = Number(rec.qty) || 1;
-        const amount = menu.price * qty;
+        const amount = getRecordUnitPrice(rec) * qty;
         totalAmount += amount;
         totalCount += qty;
-        branchTotals[rec.branch] = (branchTotals[rec.branch] || 0) + qty;
+        branchTotals[bName] = (branchTotals[bName] || 0) + qty;
 
         if (!byMenu[rec.menuId]) {
           byMenu[rec.menuId] = { count: 0, amount: 0, branches: {} };
@@ -1255,12 +1320,12 @@
         byMenu[rec.menuId].count += qty;
         byMenu[rec.menuId].amount += amount;
 
-        if (!byMenu[rec.menuId].branches[rec.branch]) {
-          byMenu[rec.menuId].branches[rec.branch] = { count: 0, amount: 0, records: [] };
+        if (!byMenu[rec.menuId].branches[bName]) {
+          byMenu[rec.menuId].branches[bName] = { count: 0, amount: 0, records: [] };
         }
-        byMenu[rec.menuId].branches[rec.branch].count += qty;
-        byMenu[rec.menuId].branches[rec.branch].amount += amount;
-        byMenu[rec.menuId].branches[rec.branch].records.push(rec);
+        byMenu[rec.menuId].branches[bName].count += qty;
+        byMenu[rec.menuId].branches[bName].amount += amount;
+        byMenu[rec.menuId].branches[bName].records.push(rec);
       }
 
       return { totalAmount, totalCount, byMenu, branchTotals };
@@ -1289,15 +1354,16 @@
       for (const rec of state.records) {
         const menu = MENU_MAP[rec.menuId];
         if (!menu) continue;
+        const bName = parseRecordBranch(rec.branch).branchName;
         const qty = Number(rec.qty) || 1;
-        const amount = menu.price * qty;
-        if (!map[rec.branch]) {
-          map[rec.branch] = { branch: rec.branch, count: 0, amount: 0, visitors: new Set() };
+        const amount = getRecordUnitPrice(rec) * qty;
+        if (!map[bName]) {
+          map[bName] = { branch: bName, count: 0, amount: 0, visitors: new Set() };
         }
-        map[rec.branch].count += qty;
-        map[rec.branch].amount += amount;
+        map[bName].count += qty;
+        map[bName].amount += amount;
         const person = PEOPLE_MAP[rec.personId];
-        if (person) map[rec.branch].visitors.add(person.name);
+        if (person) map[bName].visitors.add(person.name);
       }
 
       return Object.values(map).sort((a, b) => {
@@ -1325,7 +1391,7 @@
         const menu = MENU_MAP[rec.menuId];
         if (!menu) continue;
         const qty = Number(rec.qty) || 1;
-        grandTotal += menu.price * qty;
+        grandTotal += getRecordUnitPrice(rec) * qty;
         grandCount += qty;
       }
 
@@ -1666,9 +1732,19 @@
                       <div class="mt-2.5 space-y-2">
                         ${branches.map(([branchName, bInfo]) => `
                           <div class="flex items-center justify-between rounded-xl border border-amasvin-100 bg-milk px-3 py-2.5">
-                            <div class="flex items-center gap-2">
-                              <i data-lucide="map-pin" class="h-4 w-4 text-amasvin-500"></i>
-                              <span class="text-xs font-bold text-slate-900 sm:text-sm">${escapeHtml(branchName)}</span>
+                            <div class="min-w-0 flex-1 pr-2">
+                              <div class="flex items-center gap-2">
+                                <i data-lucide="map-pin" class="h-4 w-4 shrink-0 text-amasvin-500"></i>
+                                <span class="text-xs font-bold text-slate-900 sm:text-sm">${escapeHtml(branchName)}</span>
+                              </div>
+                              ${(() => {
+                                const opts = bInfo.records
+                                  .map(r => parseRecordBranch(r.branch).optionsText)
+                                  .filter(Boolean);
+                                if (!opts.length) return '';
+                                const uniqueOpts = Array.from(new Set(opts));
+                                return `<div class="mt-1 flex flex-wrap gap-1 pl-6">${uniqueOpts.map(o => `<span class="rounded-md bg-amasvin-100/80 px-1.5 py-0.5 text-[10px] font-semibold text-amasvin-800">+ ${escapeHtml(o)}</span>`).join('')}</div>`;
+                              })()}
                             </div>
                             <div class="flex items-center gap-2.5">
                               <span class="text-xs font-bold text-amasvin-700">${bInfo.count}회 · ${formatWon(bInfo.amount)}</span>
@@ -1788,11 +1864,61 @@
       lucide.createIcons();
     }
 
+    function renderExtraOptions(keepCheckedIds = []) {
+      const menuId = document.getElementById('formMenu').value;
+      const listEl = document.getElementById('extraOptionList');
+      if (!listEl) return;
+      const checkedSet = new Set(keepCheckedIds);
+      listEl.innerHTML = EXTRA_OPTIONS.map(opt => {
+        const price = getOptionPrice(opt, menuId);
+        const checked = checkedSet.has(opt.id) ? 'checked' : '';
+        return `
+          <label class="flex cursor-pointer items-center gap-1.5 rounded-xl border border-amasvin-100 bg-white px-2.5 py-2 text-[11px] font-semibold text-slate-700 transition hover:bg-amasvin-50 has-[:checked]:border-amasvin-500 has-[:checked]:bg-amasvin-50 has-[:checked]:text-amasvin-800">
+            <input type="checkbox" value="${escapeHtml(opt.id)}" ${checked}
+              class="extra-opt-cb h-3.5 w-3.5 rounded border-slate-300 text-amasvin-600 focus:ring-amasvin-500" />
+            <span class="truncate flex-1">${escapeHtml(opt.label)}</span>
+            <span class="shrink-0 text-[10px] text-amasvin-600">+${Number(price).toLocaleString('ko-KR')}</span>
+          </label>
+        `;
+      }).join('');
+      listEl.querySelectorAll('.extra-opt-cb').forEach(cb => {
+        cb.addEventListener('change', updateFormEstimate);
+      });
+    }
+
+    function getSelectedExtras() {
+      const menuId = document.getElementById('formMenu').value;
+      const labels = [];
+      let extraPerCup = 0;
+      const checkedIds = [];
+
+      document.querySelectorAll('.extra-opt-cb:checked').forEach(cb => {
+        const opt = EXTRA_OPTIONS.find(o => o.id === cb.value);
+        if (!opt) return;
+        const price = getOptionPrice(opt, menuId);
+        checkedIds.push(opt.id);
+        labels.push(`${opt.label}`);
+        extraPerCup += price;
+      });
+
+      const customName = (document.getElementById('customOptName')?.value || '').trim();
+      const customPrice = Math.max(0, parseInt(document.getElementById('customOptPrice')?.value, 10) || 0);
+      if (customName || customPrice > 0) {
+        labels.push(customName || '기타 옵션');
+        extraPerCup += customPrice;
+      }
+
+      return { labels, extraPerCup, checkedIds };
+    }
+
     function updateFormEstimate() {
       const menuId = document.getElementById('formMenu').value;
       const qty = Math.max(1, parseInt(document.getElementById('formQty').value, 10) || 1);
       const menu = MENU_MAP[menuId];
-      const est = menu ? menu.price * qty : 0;
+      const { extraPerCup } = getSelectedExtras();
+      const badge = document.getElementById('formExtraTotalBadge');
+      if (badge) badge.textContent = `+${Number(extraPerCup).toLocaleString('ko-KR')}원/잔`;
+      const est = menu ? (menu.price + extraPerCup) * qty : extraPerCup * qty;
       document.getElementById('formEstimatedPrice').textContent = formatWon(est);
     }
 
@@ -1804,6 +1930,11 @@
       if (defaults.menuId) document.getElementById('formMenu').value = defaults.menuId;
       document.getElementById('formBranch').value = defaults.branch || '강남대점';
       document.getElementById('formQty').value = '1';
+      const cn = document.getElementById('customOptName');
+      const cp = document.getElementById('customOptPrice');
+      if (cn) cn.value = '';
+      if (cp) cp.value = '';
+      renderExtraOptions([]);
       syncPasswordField();
       updateFormEstimate();
 
@@ -1823,8 +1954,10 @@
       const menu = MENU_MAP[rec.menuId];
       const needPw = PASSWORD_REQUIRED_IDS.has(rec.personId);
 
+      const _pb = parseRecordBranch(rec.branch);
+      const _optDesc = _pb.optionsText ? `, ${_pb.optionsText}` : '';
       document.getElementById('deleteModalDesc').textContent =
-        `${person ? person.name : ''} · ${menu ? menu.name : ''} (${rec.branch} · ${rec.qty}회) 기록을 삭제하시겠어요?` +
+        `${person ? person.name : ''} · ${menu ? menu.name : ''} (${_pb.branchName}${_optDesc} · ${rec.qty}회) 기록을 삭제하시겠어요?` +
         (needPw ? ' 본인 비밀번호가 필요합니다.' : '');
       document.getElementById('deletePasswordInput').value = '';
       document.getElementById('deletePwError').classList.add('hidden');
@@ -1892,7 +2025,13 @@
         lucide.createIcons();
       });
 
-      document.getElementById('formMenu').addEventListener('change', updateFormEstimate);
+      document.getElementById('formMenu').addEventListener('change', () => {
+        const checked = Array.from(document.querySelectorAll('.extra-opt-cb:checked')).map(cb => cb.value);
+        renderExtraOptions(checked);
+        updateFormEstimate();
+      });
+      document.getElementById('customOptName').addEventListener('input', updateFormEstimate);
+      document.getElementById('customOptPrice').addEventListener('input', updateFormEstimate);
       document.getElementById('formQty').addEventListener('input', updateFormEstimate);
 
       document.querySelectorAll('.branch-preset').forEach(btn => {
@@ -1905,7 +2044,9 @@
         e.preventDefault();
         const personId = document.getElementById('formPerson').value;
         const menuId = document.getElementById('formMenu').value;
-        const branch = document.getElementById('formBranch').value.trim();
+        const rawBranchInput = document.getElementById('formBranch').value.trim();
+        const { labels: optLabels, extraPerCup } = getSelectedExtras();
+        const branch = encodeBranchWithOptions(rawBranchInput, optLabels, extraPerCup);
         const qty = Math.max(1, parseInt(document.getElementById('formQty').value, 10) || 1);
         const needPw = PASSWORD_REQUIRED_IDS.has(personId);
         const enteredPw = document.getElementById('formPassword').value.trim();
@@ -1969,10 +2110,11 @@
 
           const menu = MENU_MAP[menuId];
           const person = PEOPLE_MAP[personId];
+          const _optToast = optLabels.length ? ` + ${optLabels.join(', ')}` : '';
           showToast(
             sb
-              ? `${person.name} · ${menu.name} (${branch}) 실시간 저장 완료!`
-              : `${person.name} · ${menu.name} (${branch}) 미리보기 저장 완료`
+              ? `${person.name} · ${menu.name}${_optToast} (${rawBranchInput}) 저장 완료!`
+              : `${person.name} · ${menu.name}${_optToast} (${rawBranchInput}) 미리보기 저장`
           );
         } finally {
           submitBtn.disabled = false;
