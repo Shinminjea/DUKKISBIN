@@ -92,7 +92,7 @@
   </header>
 
   <!-- Main Content -->
-  <main class="mx-auto max-w-3xl px-4 pb-16 pt-5 sm:px-6">
+  <main class="mx-auto max-w-3xl px-4 pb-28 pt-5 sm:px-6">
     <!-- View 1: Main Ranking List -->
     <section id="rankingView" class="fade-in space-y-5">
       <!-- Hero Summary Card -->
@@ -293,6 +293,27 @@
         <!-- Rendered by JS -->
       </div>
     </section>
+
+    <!-- View 3: Certification Photos 3-Column Feed View -->
+    <section id="photosView" class="hidden fade-in space-y-4">
+      <div class="flex items-center justify-between rounded-3xl border border-amasvin-100 bg-white p-4 shadow-sm sm:p-5">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-base font-extrabold text-slate-900 sm:text-lg">인증샷 피드</h2>
+            <span id="photoCountBadge" class="rounded-full bg-amasvin-100 px-2 py-0.5 text-[11px] font-bold text-amasvin-700">0장</span>
+          </div>
+          <p class="mt-0.5 text-xs text-slate-500">아마스빈 방문 인증샷을 찍어 올려 보세요.</p>
+        </div>
+        <button id="openPhotoUploadBtn" type="button"
+          class="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-amasvin-500 px-3.5 text-xs font-bold text-white shadow-sm shadow-amasvin-500/25 transition hover:bg-amasvin-600 active:scale-[0.98]">
+          <i data-lucide="camera" class="h-4 w-4"></i>
+          <span>인증샷 올리기</span>
+        </button>
+      </div>
+
+      <!-- 3-Column Grid Feed -->
+      <div id="photoGridContainer"></div>
+    </section>
   </main>
 
   <!-- Add Record Modal (with Password Verification) -->
@@ -425,6 +446,153 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Floating Bottom Navigation Bar -->
+  <nav aria-label="하단 내비게이션"
+    class="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-amasvin-100/90 bg-white/92 p-1.5 shadow-xl shadow-amasvin-700/15 backdrop-blur-md">
+    <button id="navHomeBtn" type="button"
+      class="inline-flex h-11 min-w-[104px] items-center justify-center gap-2 rounded-full bg-amasvin-500 px-5 text-sm font-extrabold text-white shadow-sm transition active:scale-[0.97]">
+      <i data-lucide="home" class="h-4 w-4"></i>
+      <span>홈</span>
+    </button>
+    <button id="navPhotosBtn" type="button"
+      class="inline-flex h-11 min-w-[104px] items-center justify-center gap-2 rounded-full px-5 text-sm font-bold text-slate-600 transition hover:bg-amasvin-50 hover:text-amasvin-700 active:scale-[0.97]">
+      <i data-lucide="camera" class="h-4 w-4"></i>
+      <span>인증샷</span>
+    </button>
+  </nav>
+
+  <!-- Photo Upload Modal -->
+  <div id="photoUploadModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-900/45 p-0 backdrop-blur-[2px] sm:items-center sm:p-4">
+    <div class="fade-in max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl">
+      <div class="sticky top-0 z-10 flex items-center justify-between border-b border-amasvin-100 bg-amasvin-50/95 px-5 py-4 backdrop-blur-sm">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-amasvin-500 text-white shadow-sm">
+            <i data-lucide="camera" class="h-4 w-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">인증샷 올리기</h3>
+            <p class="text-[11px] font-medium text-amasvin-700">카메라로 찍거나 앨범에서 선택하세요.</p>
+          </div>
+        </div>
+        <button id="closePhotoUploadBtn" type="button" class="flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition hover:bg-white hover:text-slate-700">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <form id="photoUploadForm" class="space-y-4 p-5">
+        <!-- Camera / Gallery Pickers -->
+        <div class="space-y-2.5">
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="flex h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-amasvin-500 text-xs font-bold text-white shadow-sm transition hover:bg-amasvin-600">
+              <i data-lucide="camera" class="h-4 w-4"></i>
+              <span>카메라 촬영</span>
+              <input id="photoCameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
+            </label>
+            <label class="flex h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-amasvin-200 bg-amasvin-50 text-xs font-bold text-amasvin-700 transition hover:bg-amasvin-100">
+              <i data-lucide="image" class="h-4 w-4"></i>
+              <span>앨범에서 선택</span>
+              <input id="photoGalleryInput" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+
+          <div id="photoPreviewWrap" class="hidden overflow-hidden rounded-2xl border border-amasvin-100 bg-milk">
+            <img id="photoPreviewImg" src="" alt="인증샷 미리보기" class="aspect-square w-full object-cover" />
+          </div>
+          <p id="photoFileError" class="hidden text-xs font-semibold text-rose-600">인증샷 사진을 먼저 선택해 주세요.</p>
+        </div>
+
+        <div>
+          <label for="photoPerson" class="mb-1.5 block text-xs font-bold text-slate-700">누가 올리나요?</label>
+          <select id="photoPerson" required
+            class="h-10 w-full rounded-xl border border-amasvin-100 bg-milk px-3 text-sm font-medium text-slate-900 focus:border-amasvin-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amasvin-500/20">
+          </select>
+        </div>
+
+        <div id="photoPwGroup">
+          <label for="photoPassword" class="mb-1.5 block text-xs font-bold text-slate-700">
+            <span id="photoPwLabel">글로웅</span> 비밀번호
+          </label>
+          <input id="photoPassword" type="password" autocomplete="off" placeholder="비밀번호를 입력하세요"
+            class="h-10 w-full rounded-xl border border-amasvin-100 bg-milk px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amasvin-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amasvin-500/20" />
+          <p id="photoPwError" class="mt-1 hidden text-xs font-semibold text-rose-600">비밀번호가 일치하지 않습니다.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="photoMenu" class="mb-1.5 block text-xs font-bold text-slate-700">메뉴 (선택)</label>
+            <select id="photoMenu"
+              class="h-10 w-full rounded-xl border border-amasvin-100 bg-milk px-2.5 text-xs font-medium text-slate-900 focus:border-amasvin-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amasvin-500/20">
+            </select>
+          </div>
+          <div>
+            <label for="photoBranch" class="mb-1.5 block text-xs font-bold text-slate-700">지점 (선택)</label>
+            <input id="photoBranch" type="text" placeholder="예: 강남대점"
+              class="h-10 w-full rounded-xl border border-amasvin-100 bg-milk px-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-amasvin-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amasvin-500/20" />
+          </div>
+        </div>
+
+        <div>
+          <label for="photoCaption" class="mb-1.5 block text-xs font-bold text-slate-700">한줄 메모 (선택)</label>
+          <input id="photoCaption" type="text" maxlength="80" placeholder="예: 오늘도 두끼스빈 완주!"
+            class="h-10 w-full rounded-xl border border-amasvin-100 bg-milk px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amasvin-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amasvin-500/20" />
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button id="cancelPhotoUploadBtn" type="button"
+            class="h-11 flex-1 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-600 transition hover:bg-slate-50">
+            취소
+          </button>
+          <button id="submitPhotoBtn" type="submit"
+            class="h-11 flex-[1.5] rounded-xl bg-amasvin-500 text-sm font-bold text-white shadow-sm transition hover:bg-amasvin-600 active:scale-[0.98]">
+            올리기
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="photoLightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 p-4 backdrop-blur-sm">
+    <div class="fade-in w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl">
+      <div class="relative bg-slate-950">
+        <img id="lightboxImg" src="" alt="인증샷 크게 보기" class="max-h-[60vh] w-full object-contain" />
+        <button id="closeLightboxBtn" type="button"
+          class="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white transition hover:bg-black/75">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <div class="space-y-3 p-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="lightboxPerson" class="text-sm font-extrabold text-slate-900"></span>
+              <span id="lightboxDate" class="text-[11px] font-medium text-slate-400"></span>
+            </div>
+            <p id="lightboxMeta" class="mt-0.5 text-xs font-semibold text-amasvin-600"></p>
+          </div>
+          <button id="openPhotoDeleteBtn" type="button"
+            class="inline-flex items-center gap-1 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-rose-600 transition hover:bg-rose-100">
+            <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+            <span>삭제</span>
+          </button>
+        </div>
+        <p id="lightboxCaption" class="text-xs leading-relaxed text-slate-700"></p>
+
+        <form id="photoDeleteForm" class="hidden space-y-2 border-t border-slate-100 pt-3">
+          <div id="photoDeletePwWrap">
+            <input id="photoDeletePwInput" type="password" autocomplete="off" placeholder="삭제하려면 본인 비밀번호 입력"
+              class="h-9 w-full rounded-xl border border-slate-200 bg-milk px-3 text-xs text-slate-900 focus:border-rose-500 focus:bg-white focus:outline-none" />
+            <p id="photoDeletePwError" class="mt-1 hidden text-[11px] font-semibold text-rose-600">비밀번호가 일치하지 않습니다.</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="cancelPhotoDeleteBtn" type="button" class="h-9 flex-1 rounded-xl border border-slate-200 text-xs font-bold text-slate-600">취소</button>
+            <button id="confirmPhotoDeleteBtn" type="submit" class="h-9 flex-1 rounded-xl bg-rose-600 text-xs font-bold text-white">확인 삭제</button>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -630,7 +798,11 @@
       menuFilter: 'all',
       searchQuery: '',
       expandedMenuId: null,
-      pendingDeleteRecord: null
+      pendingDeleteRecord: null,
+      activeTab: 'home', // 'home' | 'photos'
+      photos: loadLocalPhotos(),
+      pendingPhotoDataUrl: null,
+      activeLightboxPhoto: null
     };
 
     function loadRecords() {
@@ -699,6 +871,50 @@
       }
     }
 
+    const PHOTO_STORAGE_KEY = 'dookkisvin_photos_local_v1';
+
+    function loadLocalPhotos() {
+      try {
+        const raw = localStorage.getItem(PHOTO_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function saveLocalPhotos() {
+      try {
+        localStorage.setItem(PHOTO_STORAGE_KEY, JSON.stringify(state.photos));
+      } catch (e) {}
+    }
+
+    function mapPhotoRow(row) {
+      return {
+        id: row.id,
+        personId: row.person_id,
+        menuId: row.menu_id || '',
+        branch: row.branch || '',
+        caption: row.caption || '',
+        imageData: row.image_data,
+        createdAt: row.created_at
+      };
+    }
+
+    async function fetchSupabasePhotos() {
+      if (!sb) return;
+      try {
+        const { data, error } = await sb
+          .from('dookkisvin_photos')
+          .select('id, person_id, menu_id, branch, caption, image_data, created_at')
+          .order('created_at', { ascending: false });
+        if (error) return; // Table may not be set up yet
+        state.photos = (data || []).map(mapPhotoRow);
+        if (state.activeTab === 'photos') renderPhotoFeed();
+      } catch (e) {}
+    }
+
     function subscribeRealtime() {
       if (!sb) return;
       try {
@@ -706,10 +922,289 @@
           .on('postgres_changes', { event: '*', schema: 'public', table: 'dookkisvin_records' }, () => {
             fetchSupabaseRecords();
           })
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'dookkisvin_photos' }, () => {
+            fetchSupabasePhotos();
+          })
           .subscribe();
       } catch (e) {
         // Ignore realtime subscription errors
       }
+    }
+
+    function compressImageFile(file, maxSize = 900, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('파일을 읽을 수 없습니다.'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('이미지 형식을 지원하지 않습니다.'));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxSize || height > maxSize) {
+              if (width >= height) {
+                height = Math.round((height * maxSize) / width);
+                width = maxSize;
+              } else {
+                width = Math.round((width * maxSize) / height);
+                height = maxSize;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function formatShortDate(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      const homeNav = document.getElementById('navHomeBtn');
+      const photoNav = document.getElementById('navPhotosBtn');
+      const rankingView = document.getElementById('rankingView');
+      const detailView = document.getElementById('detailView');
+      const photosView = document.getElementById('photosView');
+
+      if (tab === 'photos') {
+        rankingView.classList.add('hidden');
+        detailView.classList.add('hidden');
+        photosView.classList.remove('hidden');
+
+        photoNav.className = 'inline-flex h-11 min-w-[104px] items-center justify-center gap-2 rounded-full bg-amasvin-500 px-5 text-sm font-extrabold text-white shadow-sm transition active:scale-[0.97]';
+        homeNav.className = 'inline-flex h-11 min-w-[104px] items-center justify-center gap-2 rounded-full px-5 text-sm font-bold text-slate-600 transition hover:bg-amasvin-50 hover:text-amasvin-700 active:scale-[0.97]';
+        renderPhotoFeed();
+      } else {
+        photosView.classList.add('hidden');
+        if (state.selectedPersonId) {
+          rankingView.classList.add('hidden');
+          detailView.classList.remove('hidden');
+        } else {
+          detailView.classList.add('hidden');
+          rankingView.classList.remove('hidden');
+          renderRankingView();
+        }
+        homeNav.className = 'inline-flex h-11 min-w-[104px] items-center justify-center gap-2 rounded-full bg-amasvin-500 px-5 text-sm font-extrabold text-white shadow-sm transition active:scale-[0.97]';
+        photoNav.className = 'inline-flex h-11 min-w-[104px] items-center justify-center gap-2 rounded-full px-5 text-sm font-bold text-slate-600 transition hover:bg-amasvin-50 hover:text-amasvin-700 active:scale-[0.97]';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function renderPhotoFeed() {
+      const badge = document.getElementById('photoCountBadge');
+      const container = document.getElementById('photoGridContainer');
+      if (badge) badge.textContent = `${state.photos.length}장`;
+
+      if (state.photos.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-3xl border border-dashed border-amasvin-200 bg-white/85 px-6 py-16 text-center">
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amasvin-50 text-amasvin-500">
+              <i data-lucide="camera" class="h-6 w-6"></i>
+            </div>
+            <p class="mt-3 text-sm font-extrabold text-slate-700">아직 올라온 인증샷이 없어요</p>
+            <p class="mt-1 text-xs text-slate-400">위 '인증샷 올리기' 버튼으로 첫 번째 인증샷을 남겨보세요!</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="grid grid-cols-3 gap-1.5 sm:gap-2.5">
+          ${state.photos.map(p => {
+            const person = PEOPLE_MAP[p.personId];
+            return `
+              <button type="button" data-photo-id="${escapeHtml(p.id)}"
+                class="photo-tile group relative aspect-square overflow-hidden rounded-xl border border-amasvin-100 bg-white shadow-sm sm:rounded-2xl">
+                <img src="${escapeHtml(p.imageData)}" alt="${escapeHtml(person ? person.name : '인증샷')}"
+                  loading="lazy" class="h-full w-full object-cover transition duration-200 group-hover:scale-105" />
+                <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 via-black/25 to-transparent px-2 pb-1.5 pt-5 text-left">
+                  <p class="truncate text-[10px] font-bold text-white sm:text-xs">${escapeHtml(person ? person.name : '')}</p>
+                  ${p.branch ? `<p class="truncate text-[9px] text-sky-100">${escapeHtml(p.branch)}</p>` : ''}
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      container.querySelectorAll('.photo-tile').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pid = btn.getAttribute('data-photo-id');
+          const found = state.photos.find(x => String(x.id) === String(pid));
+          if (found) openPhotoLightbox(found);
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function openPhotoUploadModal() {
+      state.pendingPhotoDataUrl = null;
+      document.getElementById('photoCameraInput').value = '';
+      document.getElementById('photoGalleryInput').value = '';
+      document.getElementById('photoPreviewWrap').classList.add('hidden');
+      document.getElementById('photoPreviewImg').src = '';
+      document.getElementById('photoFileError').classList.add('hidden');
+      document.getElementById('photoPassword').value = '';
+      document.getElementById('photoPwError').classList.add('hidden');
+      document.getElementById('photoBranch').value = '';
+      document.getElementById('photoCaption').value = '';
+      syncPhotoPasswordField();
+      const modal = document.getElementById('photoUploadModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closePhotoUploadModal() {
+      const modal = document.getElementById('photoUploadModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function syncPhotoPasswordField() {
+      const personId = document.getElementById('photoPerson').value;
+      const person = PEOPLE_MAP[personId];
+      const needPw = PASSWORD_REQUIRED_IDS.has(personId);
+      document.getElementById('photoPwLabel').textContent = person ? person.name : '';
+      document.getElementById('photoPwGroup').classList.toggle('hidden', !needPw);
+      document.getElementById('photoPwError').classList.add('hidden');
+    }
+
+    function openPhotoLightbox(photo) {
+      state.activeLightboxPhoto = photo;
+      const person = PEOPLE_MAP[photo.personId];
+      const menu = photo.menuId ? MENU_MAP[photo.menuId] : null;
+      document.getElementById('lightboxImg').src = photo.imageData;
+      document.getElementById('lightboxPerson').textContent = person ? person.name : '';
+      document.getElementById('lightboxDate').textContent = formatShortDate(photo.createdAt);
+      const metaParts = [];
+      if (menu) metaParts.push(menu.name);
+      if (photo.branch) metaParts.push(photo.branch);
+      document.getElementById('lightboxMeta').textContent = metaParts.join(' · ') || '아마스빈 인증샷';
+      document.getElementById('lightboxCaption').textContent = photo.caption || '';
+      document.getElementById('lightboxCaption').classList.toggle('hidden', !photo.caption);
+
+      document.getElementById('photoDeleteForm').classList.add('hidden');
+      document.getElementById('photoDeletePwInput').value = '';
+      document.getElementById('photoDeletePwError').classList.add('hidden');
+
+      const modal = document.getElementById('photoLightboxModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closePhotoLightbox() {
+      state.activeLightboxPhoto = null;
+      const modal = document.getElementById('photoLightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function getMenuVisual(item) {
+      const n = item.name;
+      const c = item.category;
+      // Optional real photo URL support: if item.img is set, render <img> with fallback
+      let top = '#E8F6FE', mid = '#74C6E6', bot = '#3B9AC7', pearl = true, type = 'cup';
+
+      if (c === '베이커리') {
+        type = 'bakery';
+        if (n.includes('브라우니')) { top = '#6D4C41'; mid = '#4E342E'; bot = '#3E2723'; }
+        else if (n.includes('쿠키') || n.includes('버터 바')) { top = '#FDE68A'; mid = '#D97706'; bot = '#92400E'; }
+        else if (n.includes('붕어빵')) { top = '#FCD34D'; mid = '#D97706'; bot = '#B45309'; }
+        else { top = '#FEF3C7'; mid = '#F59E0B'; bot = '#B45309'; }
+        pearl = false;
+      } else if (n.includes('하동녹차') || n.includes('말차') || n.includes('그린티')) {
+        top = '#D9F0DC'; mid = '#5F9E6E'; bot = '#2F6840';
+      } else if (n.includes('타로') || n.includes('우베')) {
+        top = '#EFE7FB'; mid = '#9D79CF'; bot = '#6D4A9E';
+      } else if (n.includes('흑당')) {
+        top = '#F7F1E8'; mid = '#C68B59'; bot = '#4E2A14';
+      } else if (n.includes('민트')) {
+        top = '#E6FAF5'; mid = '#56C5B0'; bot = '#2B8A78';
+      } else if (n.includes('화이트 초코') || n.includes('화이트 오레오') || n.includes('순수우유') || n.includes('코코넛')) {
+        top = '#FFFFFF'; mid = '#EDE4D8'; bot = '#D4C5B2';
+      } else if (n.includes('초코') || n.includes('오레오') || n.includes('티라미수') || n.includes('카페모카')) {
+        top = '#D7C4B7'; mid = '#7D5541'; bot = '#3B2317';
+      } else if (n.includes('딸기') || n.includes('스트로베리') || n.includes('딸바') || n.includes('라즈베리') || n.includes('오키베리')) {
+        top = '#FFE8EE'; mid = '#F48AA4'; bot = '#D44D73';
+      } else if (n.includes('블루베리')) {
+        top = '#EDE8FB'; mid = '#7F68C9'; bot = '#4C368F';
+      } else if (n.includes('자몽') || n.includes('레자몽') || n.includes('사하라')) {
+        top = '#FFEDE5'; mid = '#F7926A'; bot = '#DB5A3A';
+      } else if (n.includes('청사과') || n.includes('그린애플') || n.includes('키위') || n.includes('머스캣') || n.includes('아마존') || n.includes('오아시스')) {
+        top = '#EDF9E6'; mid = '#83C963'; bot = '#4D9436';
+      } else if (n.includes('망고') || n.includes('레몬') || n.includes('유자') || n.includes('파인애플') || n.includes('바나나') || n.includes('고구마')) {
+        top = '#FFF8DC'; mid = '#F6C945'; bot = '#D99B16';
+      } else if (n.includes('오렌지') || n.includes('복숭아') || n.includes('피치')) {
+        top = '#FFF0E3'; mid = '#F9A96A'; bot = '#DC7032';
+      } else if (n.includes('아메리카노')) {
+        top = '#C8B09A'; mid = '#6A442E'; bot = '#2C180E'; pearl = false;
+      } else if (c === '아마스빈 카페' || n.includes('카페라떼') || n.includes('연유라떼') || n.includes('마끼아또') || n.includes('목장 라떼') || n.includes('슈크림')) {
+        top = '#FAF3EB'; mid = '#C99E76'; bot = '#8D5F3C'; pearl = false;
+      } else if (n.includes('밀크티') || n.includes('얼그레이') || n.includes('루이보스') || n.includes('아쌈') || n.includes('카라멜')) {
+        top = '#F8EFE6'; mid = '#C6956B'; bot = '#8C5B36';
+      } else if (c === '버블 에이드') {
+        top = '#EAF8FE'; mid = '#5CC2F2'; bot = '#1E88C7';
+      }
+
+      if (type === 'bakery') {
+        return `
+          <div class="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-amasvin-100/80 shadow-sm" style="background: linear-gradient(135deg, ${top} 0%, ${mid}22 100%)">
+            <svg viewBox="0 0 40 40" class="h-8 w-8" aria-hidden="true">
+              <ellipse cx="20" cy="24" rx="12" ry="8" fill="${bot}"/>
+              <ellipse cx="20" cy="21" rx="12" ry="8" fill="${mid}"/>
+              <ellipse cx="17" cy="18.5" rx="6.5" ry="3.2" fill="${top}" opacity="0.65"/>
+              <circle cx="15" cy="22" r="1.4" fill="#3E2723" opacity="0.45"/>
+              <circle cx="24" cy="20.5" r="1.2" fill="#3E2723" opacity="0.45"/>
+              <circle cx="20" cy="25" r="1.1" fill="#3E2723" opacity="0.35"/>
+            </svg>
+          </div>`;
+      }
+
+      return `
+        <div class="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-amasvin-100/80 shadow-sm" style="background: linear-gradient(145deg, ${top} 0%, #FFFFFF 100%)">
+          <svg viewBox="0 0 40 40" class="h-9 w-9" aria-hidden="true">
+            <!-- straw -->
+            <path d="M23 13 L26 4" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- cup body -->
+            <path d="M11 13 H29 L26.5 34.5 C26.3 35.8 25.2 36.5 23.9 36.5 H16.1 C14.8 36.5 13.7 35.8 13.5 34.5 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+            <!-- liquid -->
+            <path d="M12.3 18 H27.7 L25.8 33.8 C25.7 34.7 25 35.3 24.1 35.3 H15.9 C15 35.3 14.3 34.7 14.2 33.8 Z" fill="${mid}"/>
+            <path d="M13.2 26 H26.8 L25.8 33.8 C25.7 34.7 25 35.3 24.1 35.3 H15.9 C15 35.3 14.3 34.7 14.2 33.8 Z" fill="${bot}" opacity="0.65"/>
+            <!-- highlight -->
+            <path d="M14.5 19.5 L15.7 31.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+            <!-- lid -->
+            <rect x="9.5" y="11" width="21" height="3.2" rx="1.6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="0.7"/>
+            ${pearl ? `
+              <circle cx="17" cy="32.4" r="1.9" fill="#2A1B14"/>
+              <circle cx="21" cy="33.1" r="1.9" fill="#2A1B14"/>
+              <circle cx="23.5" cy="30.6" r="1.6" fill="#2A1B14"/>
+              <circle cx="19" cy="29.8" r="1.5" fill="#2A1B14"/>
+            ` : ''}
+          </svg>
+        </div>`;
+    }
+
+    function renderMenuThumb(item) {
+      if (item.img) {
+        return `<img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}" loading="lazy" class="h-12 w-12 shrink-0 rounded-2xl border border-amasvin-100 object-cover shadow-sm" />`;
+      }
+      return getMenuVisual(item);
     }
 
     function formatWon(num) {
@@ -1127,7 +1622,8 @@
             return `
               <li class="${isExpanded ? 'bg-amasvin-50/50' : ''}">
                 <button type="button" data-menu-id="${escapeHtml(item.id)}"
-                  class="menu-item-btn flex w-full items-center gap-3 px-4 py-3.5 text-left transition hover:bg-amasvin-50/60 sm:px-5">
+                  class="menu-item-btn flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-amasvin-50/60 sm:px-5">
+                  ${renderMenuThumb(item)}
                   <div class="min-w-0 flex-1">
                     <div class="flex flex-wrap items-center gap-1.5">
                       <span class="text-sm font-bold ${count > 0 ? 'text-slate-900' : 'text-slate-700'}">${escapeHtml(item.name)}</span>
@@ -1240,6 +1736,22 @@
           ).join('')}
         </optgroup>
       `).join('');
+      const photoPersonSel = document.getElementById('photoPerson');
+      if (photoPersonSel) {
+        photoPersonSel.innerHTML = INITIAL_PEOPLE.map(p =>
+          `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (${p.role === 'participant' ? '참여자' : '비참여자'})</option>`
+        ).join('');
+      }
+      const photoMenuSel = document.getElementById('photoMenu');
+      if (photoMenuSel) {
+        photoMenuSel.innerHTML = `<option value="">선택 안 함</option>` + Object.entries(grouped).map(([cat, items]) => `
+          <optgroup label="${escapeHtml(cat)}">
+            ${items.map(item =>
+              `<option value="${escapeHtml(item.id)}">${escapeHtml(item.name)}</option>`
+            ).join('')}
+          </optgroup>
+        `).join('');
+      }
     }
 
     function syncPasswordField() {
@@ -1332,6 +1844,7 @@
       renderRankingView();
 
       document.getElementById('brandHomeBtn').addEventListener('click', () => {
+        if (state.activeTab === 'photos') switchTab('home');
         if (state.selectedPersonId) closePersonDetail();
       });
       document.getElementById('backToListBtn').addEventListener('click', closePersonDetail);
@@ -1514,9 +2027,166 @@
         }
       });
 
+      // Floating Bottom Nav listeners
+      document.getElementById('navHomeBtn').addEventListener('click', () => switchTab('home'));
+      document.getElementById('navPhotosBtn').addEventListener('click', () => switchTab('photos'));
+
+      // Photo Upload listeners
+      document.getElementById('openPhotoUploadBtn').addEventListener('click', openPhotoUploadModal);
+      document.getElementById('closePhotoUploadBtn').addEventListener('click', closePhotoUploadModal);
+      document.getElementById('cancelPhotoUploadBtn').addEventListener('click', closePhotoUploadModal);
+      document.getElementById('photoUploadModal').addEventListener('click', (e) => {
+        if (e.target.id === 'photoUploadModal') closePhotoUploadModal();
+      });
+      document.getElementById('photoPerson').addEventListener('change', syncPhotoPasswordField);
+      document.getElementById('photoPassword').addEventListener('input', () => {
+        document.getElementById('photoPwError').classList.add('hidden');
+      });
+
+      const handlePhotoPick = async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressImageFile(file, 900, 0.78);
+          state.pendingPhotoDataUrl = dataUrl;
+          document.getElementById('photoPreviewImg').src = dataUrl;
+          document.getElementById('photoPreviewWrap').classList.remove('hidden');
+          document.getElementById('photoFileError').classList.add('hidden');
+        } catch (err) {
+          showToast('이미지를 불러오지 못했습니다. 다른 사진을 선택해주세요.');
+        }
+      };
+      document.getElementById('photoCameraInput').addEventListener('change', handlePhotoPick);
+      document.getElementById('photoGalleryInput').addEventListener('change', handlePhotoPick);
+
+      document.getElementById('photoUploadForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!state.pendingPhotoDataUrl) {
+          document.getElementById('photoFileError').classList.remove('hidden');
+          return;
+        }
+        const personId = document.getElementById('photoPerson').value;
+        const needPw = PASSWORD_REQUIRED_IDS.has(personId);
+        const password = document.getElementById('photoPassword').value.trim();
+        const menuId = document.getElementById('photoMenu').value;
+        const branch = document.getElementById('photoBranch').value.trim();
+        const caption = document.getElementById('photoCaption').value.trim();
+        const pwErr = document.getElementById('photoPwError');
+
+        if (needPw && !password) {
+          pwErr.textContent = '비밀번호를 입력해주세요.';
+          pwErr.classList.remove('hidden');
+          return;
+        }
+
+        const btn = document.getElementById('submitPhotoBtn');
+        btn.disabled = true;
+        btn.textContent = '업로드 중...';
+
+        try {
+          if (sb) {
+            const { data, error } = await sb.rpc('add_dookkisvin_photo', {
+              p_person_id: personId,
+              p_password: password,
+              p_menu_id: menuId,
+              p_branch: branch,
+              p_caption: caption,
+              p_image_data: state.pendingPhotoDataUrl
+            });
+            if (error) {
+              pwErr.textContent = error.message && error.message.includes('비밀번호')
+                ? '비밀번호가 일치하지 않습니다.'
+                : (error.message || '업로드 실패 (supabase_photos_setup.sql 실행 여부를 확인해주세요).');
+              pwErr.classList.remove('hidden');
+              return;
+            }
+            if (data) state.photos.unshift(mapPhotoRow(data));
+          } else {
+            state.photos.unshift({
+              id: 'local_photo_' + Date.now(),
+              personId,
+              menuId,
+              branch,
+              caption,
+              imageData: state.pendingPhotoDataUrl,
+              createdAt: new Date().toISOString()
+            });
+            saveLocalPhotos();
+          }
+
+          closePhotoUploadModal();
+          renderPhotoFeed();
+          showToast(sb ? '인증샷이 실시간 피드에 올라갔습니다!' : '인증샷이 미리보기에 추가되었습니다.');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '올리기';
+        }
+      });
+
+      // Photo Lightbox listeners
+      document.getElementById('closeLightboxBtn').addEventListener('click', closePhotoLightbox);
+      document.getElementById('photoLightboxModal').addEventListener('click', (e) => {
+        if (e.target.id === 'photoLightboxModal') closePhotoLightbox();
+      });
+      document.getElementById('openPhotoDeleteBtn').addEventListener('click', () => {
+        const photo = state.activeLightboxPhoto;
+        if (!photo) return;
+        const needPw = PASSWORD_REQUIRED_IDS.has(photo.personId);
+        document.getElementById('photoDeletePwWrap').classList.toggle('hidden', !needPw);
+        document.getElementById('photoDeletePwInput').value = '';
+        document.getElementById('photoDeletePwError').classList.add('hidden');
+        document.getElementById('photoDeleteForm').classList.remove('hidden');
+      });
+      document.getElementById('cancelPhotoDeleteBtn').addEventListener('click', () => {
+        document.getElementById('photoDeleteForm').classList.add('hidden');
+      });
+      document.getElementById('photoDeleteForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const photo = state.activeLightboxPhoto;
+        if (!photo) return;
+        const needPw = PASSWORD_REQUIRED_IDS.has(photo.personId);
+        const password = document.getElementById('photoDeletePwInput').value.trim();
+        const errEl = document.getElementById('photoDeletePwError');
+
+        if (needPw && !password) {
+          errEl.textContent = '비밀번호를 입력해주세요.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const btn = document.getElementById('confirmPhotoDeleteBtn');
+        btn.disabled = true;
+        btn.textContent = '삭제 중...';
+
+        try {
+          if (sb) {
+            const { error } = await sb.rpc('delete_dookkisvin_photo', {
+              p_photo_id: photo.id,
+              p_password: password
+            });
+            if (error) {
+              errEl.textContent = error.message && error.message.includes('비밀번호')
+                ? '비밀번호가 일치하지 않습니다.'
+                : (error.message || '삭제에 실패했습니다.');
+              errEl.classList.remove('hidden');
+              return;
+            }
+          }
+          state.photos = state.photos.filter(x => String(x.id) !== String(photo.id));
+          if (!sb) saveLocalPhotos();
+          closePhotoLightbox();
+          renderPhotoFeed();
+          showToast('인증샷이 삭제되었습니다.');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '확인 삭제';
+        }
+      });
+
       lucide.createIcons();
       if (sb) {
         fetchSupabaseRecords();
+        fetchSupabasePhotos();
         subscribeRealtime();
       } else {
         updateSyncBadge('preview', 'Supabase 연결 대기 · 미리보기');
